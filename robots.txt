@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /cotizador
+Disallow: /costos
+
+Sitemap: https://dulzoso-web.netlify.app/sitemap.xml
