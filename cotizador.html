@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex,nofollow">
-<title>Cotizador de Eventos · Dulce Street (uso interno)</title>
+<title>Cotizador de Eventos · Dulzoso (uso interno)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -90,7 +90,7 @@
 <body>
 <div class="wrap">
   <div class="head">
-    <div class="logo">Dulce Street</div>
+    <div class="logo">Dulzoso</div>
     <div class="label">Cotizador de eventos</div>
     <div class="internal">⚠ Uso interno — muestra costos y margen, no compartir con clientes</div>
   </div>
@@ -209,7 +209,7 @@
 
 <!-- ── DOCUMENTO PARA EL CLIENTE (solo se ve al imprimir/PDF) ── -->
 <div id="printDoc">
-  <div class="p-logo">Dulce Street</div>
+  <div class="p-logo">Dulzoso</div>
   <div class="p-tag">Cotización de evento</div>
 
   <div class="p-title" id="pPkgName">—</div>
@@ -233,7 +233,7 @@
   <div class="p-foot">
     Cotización válida por <b>15 días</b>. La fecha se reserva con el anticipo.<br>
     Mínimo 15 personas por evento. Valores en pesos colombianos (COP).<br>
-    Dulce Street · WhatsApp 300 347 7505 · ¡Gracias por elegirnos! 🐻
+    Dulzoso · WhatsApp 300 347 7505 · ¡Gracias por elegirnos! 🐻
   </div>
 </div>
 
@@ -241,7 +241,7 @@
   // ─── CONFIGURACIÓN DE PAQUETES (edita aquí los precios oficiales) ───
   const PKG = {
     moments:    { name:'Dulce Moments',    base:450000,  inc:30, addPpl:11000, food:1500, staff:160000, transp:60000, supp:50000,  xroundPrice:100000, hours:2,
-      includes:['Carrito Dulce Street decorado','2 horas de servicio','1 ronda por persona: 5 mini pancakes + topping + salsa','2 toppings + 2 salsas premium','Personal de atención','Servilletas con marca'] },
+      includes:['Carrito Dulzoso decorado','2 horas de servicio','1 ronda por persona: 5 mini pancakes + topping + salsa','2 toppings + 2 salsas premium','Personal de atención','Servilletas con marca'] },
     experience: { name:'Dulce Experience', base:850000,  inc:50, addPpl:13000, food:3500, staff:280000, transp:70000, supp:90000,  xroundPrice:150000, hours:3,
       includes:['Carrito premium decorado','3 horas de servicio','Ronda 1: mini pancakes + topping + salsa','Ronda 2: 1 boli premium por persona','4 toppings · 3 salsas · 2 frutas','Empaques con marca y atención personalizada'] },
     signature:  { name:'Dulce Signature',  base:1600000, inc:80, addPpl:15000, food:6700, staff:480000, transp:90000, supp:150000, xroundPrice:250000, hours:4,
@@ -321,7 +321,7 @@
     else $('pplHint').textContent = `Justo en el cupo incluido (${p.inc}).`;
 
     // ── WHATSAPP (texto para cliente: sin costos) ──
-    const msg = `Hola Dulce Street 🐻 Cotización de evento:%0A`+
+    const msg = `Hola Dulzoso 🐻 Cotización de evento:%0A`+
       `• Paquete: ${p.name}%0A`+
       `• Personas: ${ppl}%0A`+
       (xr ? `• Rondas extra: ${xr}%0A` : '')+
