@@ -1,0 +1,7 @@
+# Config local de Claude Code (no publicar)
+.claude/
+
+# Sistema
+Thumbs.db
+desktop.ini
+.DS_Store

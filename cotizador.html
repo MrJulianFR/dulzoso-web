@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>Cotizador de Eventos · Dulce Street (uso interno)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0A0908;--card:#131210;--card-border:#252219;
+    --gold:#D4A853;--copper:#C8916A;--cream:#F0E6D3;
+    --muted:#7A7060;--dim:#3A3528;--green:#6DBF8A;--red:#C46058;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--bg);color:var(--cream);font-family:'Inter',sans-serif;line-height:1.6;padding:28px 16px 80px}
+  .wrap{max-width:920px;margin:0 auto}
+  .head{text-align:center;margin-bottom:8px}
+  .logo{font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:600;color:var(--gold)}
+  .label{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin:6px 0}
+  .internal{font-size:12px;color:var(--red);border:1px solid rgba(196,96,88,.4);background:rgba(196,96,88,.08);border-radius:100px;padding:4px 14px;display:inline-block;margin-top:6px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:34px}
+  @media(max-width:760px){.grid{grid-template-columns:1fr}}
+  .panel{background:var(--card);border:1px solid var(--card-border);border-radius:16px;padding:24px}
+  .panel h3{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:18px}
+  .fld{margin-bottom:16px}
+  .fld label{display:block;font-size:12.5px;color:var(--muted);margin-bottom:6px}
+  .fld input,.fld select{width:100%;background:var(--bg);border:1px solid var(--card-border);border-radius:9px;color:var(--cream);font-size:15px;font-family:inherit;padding:11px 13px;transition:border-color .2s}
+  .fld input:focus,.fld select:focus{outline:none;border-color:var(--gold)}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  details{margin-top:6px;border-top:1px dashed var(--dim);padding-top:14px}
+  summary{cursor:pointer;font-size:12.5px;color:var(--gold);list-style:none;user-select:none}
+  summary::-webkit-details-marker{display:none}
+  summary::before{content:'⚙ ';}
+  details[open] summary{margin-bottom:14px}
+  .hint{font-size:11px;color:var(--muted);margin-top:4px;line-height:1.5}
+  /* results */
+  .res-line{display:flex;justify-content:space-between;align-items:baseline;padding:9px 0;border-bottom:1px solid rgba(58,53,40,.4);font-size:14px}
+  .res-line span:first-child{color:var(--muted)}
+  .res-line b{color:var(--cream);font-weight:500}
+  .res-sub{font-size:12px;color:var(--muted);padding-left:2px}
+  .res-total{display:flex;justify-content:space-between;align-items:baseline;margin-top:16px;padding-top:14px;border-top:2px solid var(--dim)}
+  .res-total span{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+  .res-total b{font-size:30px;color:var(--gold);font-weight:600}
+  .margin-box{margin-top:20px;border-radius:12px;padding:16px 18px;text-align:center;transition:background .3s,border-color .3s}
+  .margin-box.good{background:rgba(109,191,138,.08);border:1px solid rgba(109,191,138,.3)}
+  .margin-box.warn{background:rgba(212,168,83,.08);border:1px solid rgba(212,168,83,.3)}
+  .margin-box.bad{background:rgba(196,96,88,.1);border:1px solid rgba(196,96,88,.4)}
+  .margin-box .mlbl{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+  .margin-box .mval{font-size:26px;font-weight:600}
+  .margin-box.good .mval{color:var(--green)}
+  .margin-box.warn .mval{color:var(--gold)}
+  .margin-box.bad .mval{color:var(--red)}
+  .margin-box .mpct{font-size:13px;color:var(--muted);margin-top:2px}
+  .cost-line{display:flex;justify-content:space-between;padding:7px 0;font-size:13px;border-bottom:1px solid rgba(58,53,40,.3)}
+  .cost-line span:first-child{color:var(--muted)}
+  .cost-line b{color:var(--cream);font-weight:400}
+  .wa-btn{display:block;text-align:center;margin-top:20px;background:var(--gold);color:var(--bg);font-weight:600;font-size:14px;text-decoration:none;padding:13px;border-radius:9px;transition:opacity .2s}
+  .wa-btn:hover{opacity:.9}
+  .print-btn{display:block;width:100%;text-align:center;margin-top:10px;background:transparent;color:var(--cream);border:1px solid var(--card-border);font-family:inherit;font-weight:500;font-size:13.5px;padding:12px;border-radius:9px;cursor:pointer;transition:border-color .2s,color .2s}
+  .print-btn:hover{border-color:var(--gold);color:var(--gold)}
+  .foot{text-align:center;font-size:11px;color:var(--muted);margin-top:40px;line-height:1.7}
+
+  /* ── DOCUMENTO IMPRIMIBLE (oculto en pantalla, visible al imprimir) ── */
+  #printDoc{display:none}
+  @media print{
+    body{background:#fff!important;color:#1a1712!important;padding:0}
+    .wrap{display:none!important}
+    #printDoc{display:block!important;max-width:680px;margin:0 auto;padding:48px 40px;font-family:'Inter',sans-serif;color:#1a1712}
+    #printDoc .p-logo{font-family:'Cormorant Garamond',serif;font-size:38px;font-weight:600;color:#9a7322;text-align:center}
+    #printDoc .p-tag{text-align:center;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#9a7322;margin:4px 0 28px}
+    #printDoc .p-title{font-size:20px;font-weight:700;border-bottom:2px solid #9a7322;padding-bottom:10px;margin-bottom:6px}
+    #printDoc .p-meta{font-size:12.5px;color:#6b6253;margin-bottom:24px}
+    #printDoc .p-sec{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#9a7322;margin:22px 0 10px}
+    #printDoc .p-inc{font-size:13.5px;color:#332e24;padding:4px 0;display:flex;gap:8px}
+    #printDoc .p-inc::before{content:'✦';color:#c79a3e}
+    #printDoc .p-line{display:flex;justify-content:space-between;font-size:13.5px;padding:7px 0;border-bottom:1px solid #e7e0d2}
+    #printDoc .p-line span:first-child{color:#6b6253}
+    #printDoc .p-total{display:flex;justify-content:space-between;align-items:baseline;margin-top:16px;padding-top:12px;border-top:2px solid #1a1712}
+    #printDoc .p-total span{font-size:13px;text-transform:uppercase;letter-spacing:.1em;color:#6b6253}
+    #printDoc .p-total b{font-size:26px;color:#9a7322}
+    #printDoc .p-pay{background:#faf6ee;border:1px solid #e7d9bd;border-radius:10px;padding:16px 20px;margin-top:22px}
+    #printDoc .p-pay .p-line{border-color:#ece2cd}
+    #printDoc .p-foot{margin-top:30px;font-size:11.5px;color:#6b6253;line-height:1.7;text-align:center;border-top:1px solid #e7e0d2;padding-top:18px}
+    @page{margin:1.4cm}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <div class="logo">Dulce Street</div>
+    <div class="label">Cotizador de eventos</div>
+    <div class="internal">⚠ Uso interno — muestra costos y margen, no compartir con clientes</div>
+  </div>
+
+  <div class="grid">
+    <!-- ENTRADAS -->
+    <div class="panel">
+      <h3>Datos del evento</h3>
+      <div class="fld">
+        <label>Paquete base</label>
+        <select id="pkg">
+          <option value="moments">Dulce Moments — $450.000 (hasta 30)</option>
+          <option value="experience" selected>Dulce Experience — $850.000 (hasta 50)</option>
+          <option value="signature">Dulce Signature — $1.600.000 (hasta 80)</option>
+        </select>
+      </div>
+      <div class="fld">
+        <label>Número de personas</label>
+        <input type="number" id="ppl" min="1" value="50">
+        <div class="hint" id="pplHint"></div>
+      </div>
+      <div class="row2">
+        <div class="fld">
+          <label>Rondas extra (todos)</label>
+          <input type="number" id="xrounds" min="0" value="0">
+        </div>
+        <div class="fld">
+          <label>Horas extra</label>
+          <input type="number" id="xhours" min="0" value="0">
+        </div>
+      </div>
+      <div class="row2">
+        <div class="fld">
+          <label>Anticipo para reservar (%)</label>
+          <input type="number" id="deposit" min="0" max="100" step="5" value="50">
+        </div>
+        <div class="fld">
+          <label>Fecha del evento</label>
+          <input type="date" id="evDate">
+        </div>
+      </div>
+
+      <details>
+        <summary>Ajustes de costo (poner tus números reales)</summary>
+        <div class="fld">
+          <label>Costo de comida por persona</label>
+          <input type="number" id="cFood" min="0" step="100">
+          <div class="hint">Suma del food cost de todas las rondas incluidas, por persona.</div>
+        </div>
+        <div class="row2">
+          <div class="fld">
+            <label>Staff (total evento)</label>
+            <input type="number" id="cStaff" min="0" step="1000">
+          </div>
+          <div class="fld">
+            <label>Transporte</label>
+            <input type="number" id="cTransp" min="0" step="1000">
+          </div>
+        </div>
+        <div class="fld">
+          <label>Insumos / decoración / empaques</label>
+          <input type="number" id="cSupp" min="0" step="1000">
+        </div>
+        <div class="row2">
+          <div class="fld">
+            <label>Food cost por ronda extra/persona</label>
+            <input type="number" id="cXround" min="0" step="100" value="1800">
+          </div>
+          <div class="fld">
+            <label>Costo de cada hora extra</label>
+            <input type="number" id="cXhour" min="0" step="1000" value="40000">
+          </div>
+        </div>
+      </details>
+    </div>
+
+    <!-- RESULTADOS -->
+    <div class="panel">
+      <h3>Cotización</h3>
+      <div class="res-line"><span>Precio base</span><b id="rBase">—</b></div>
+      <div class="res-line"><span id="rAddLbl">Personas adicionales</span><b id="rAdd">—</b></div>
+      <div class="res-line"><span id="rXrLbl">Rondas extra</span><b id="rXr">—</b></div>
+      <div class="res-line"><span id="rXhLbl">Horas extra</span><b id="rXh">—</b></div>
+      <div class="res-total"><span>Total a cobrar</span><b id="rTotal">—</b></div>
+      <div class="res-sub" id="rPerPerson"></div>
+      <div class="res-line" style="margin-top:12px"><span id="rDepLbl">Anticipo para reservar</span><b id="rDep" style="color:var(--gold)">—</b></div>
+      <div class="res-line"><span>Saldo el día del evento</span><b id="rBal">—</b></div>
+
+      <div class="margin-box warn" id="marginBox" style="margin-top:24px">
+        <div class="mlbl">Utilidad estimada</div>
+        <div class="mval" id="mProfit">—</div>
+        <div class="mpct" id="mPct"></div>
+      </div>
+
+      <details style="margin-top:18px">
+        <summary>Desglose de costos</summary>
+        <div class="cost-line"><span>Comida (personas × c/u)</span><b id="kFood">—</b></div>
+        <div class="cost-line"><span>Comida rondas extra</span><b id="kXround">—</b></div>
+        <div class="cost-line"><span>Staff</span><b id="kStaff">—</b></div>
+        <div class="cost-line"><span>Transporte</span><b id="kTransp">—</b></div>
+        <div class="cost-line"><span>Insumos / decoración</span><b id="kSupp">—</b></div>
+        <div class="cost-line"><span>Horas extra</span><b id="kXhour">—</b></div>
+        <div class="cost-line" style="border-bottom:none;margin-top:4px"><span style="color:var(--cream)">Costo total</span><b id="kTotal" style="color:var(--gold)">—</b></div>
+      </details>
+
+      <a href="#" id="waLink" class="wa-btn" target="_blank">Enviar cotización por WhatsApp →</a>
+      <button type="button" id="printBtn" class="print-btn">Imprimir / Guardar PDF para el cliente</button>
+    </div>
+  </div>
+
+  <p class="foot">
+    Defaults de costo son estimaciones — ajústalos con tus precios reales de proveedor.<br>
+    Punto de equilibrio y margen no incluyen impuestos. Margen objetivo recomendado: <b style="color:var(--cream)">≥ 35%</b>.
+  </p>
+</div>
+
+<!-- ── DOCUMENTO PARA EL CLIENTE (solo se ve al imprimir/PDF) ── -->
+<div id="printDoc">
+  <div class="p-logo">Dulce Street</div>
+  <div class="p-tag">Cotización de evento</div>
+
+  <div class="p-title" id="pPkgName">—</div>
+  <div class="p-meta" id="pMeta">—</div>
+
+  <div class="p-sec">Tu evento incluye</div>
+  <div id="pIncludes"></div>
+
+  <div class="p-sec">Detalle</div>
+  <div class="p-line"><span id="pBaseLbl">Paquete base</span><b id="pBase">—</b></div>
+  <div class="p-line" id="pAddRow"><span id="pAddLbl">Personas adicionales</span><b id="pAdd">—</b></div>
+  <div class="p-line" id="pXrRow"><span id="pXrLbl">Rondas extra</span><b id="pXr">—</b></div>
+  <div class="p-line" id="pXhRow"><span id="pXhLbl">Horas extra</span><b id="pXh">—</b></div>
+  <div class="p-total"><span>Inversión total</span><b id="pTotal">—</b></div>
+
+  <div class="p-pay">
+    <div class="p-line"><span id="pDepLbl">Anticipo para reservar la fecha</span><b id="pDep">—</b></div>
+    <div class="p-line" style="border-bottom:none"><span>Saldo el día del evento</span><b id="pBal">—</b></div>
+  </div>
+
+  <div class="p-foot">
+    Cotización válida por <b>15 días</b>. La fecha se reserva con el anticipo.<br>
+    Mínimo 15 personas por evento. Valores en pesos colombianos (COP).<br>
+    Dulce Street · WhatsApp 300 347 7505 · ¡Gracias por elegirnos! 🐻
+  </div>
+</div>
+
+<script>
+  // ─── CONFIGURACIÓN DE PAQUETES (edita aquí los precios oficiales) ───
+  const PKG = {
+    moments:    { name:'Dulce Moments',    base:450000,  inc:30, addPpl:11000, food:1500, staff:160000, transp:60000, supp:50000,  xroundPrice:100000, hours:2,
+      includes:['Carrito Dulce Street decorado','2 horas de servicio','1 ronda por persona: 5 mini pancakes + topping + salsa','2 toppings + 2 salsas premium','Personal de atención','Servilletas con marca'] },
+    experience: { name:'Dulce Experience', base:850000,  inc:50, addPpl:13000, food:3500, staff:280000, transp:70000, supp:90000,  xroundPrice:150000, hours:3,
+      includes:['Carrito premium decorado','3 horas de servicio','Ronda 1: mini pancakes + topping + salsa','Ronda 2: 1 boli premium por persona','4 toppings · 3 salsas · 2 frutas','Empaques con marca y atención personalizada'] },
+    signature:  { name:'Dulce Signature',  base:1600000, inc:80, addPpl:15000, food:6700, staff:480000, transp:90000, supp:150000, xroundPrice:250000, hours:4,
+      includes:['Estación personalizada + decoración premium','4 horas de servicio','Ronda 1: mini pancakes · Ronda 2: boli premium','Estación de obleas signature (1 por persona, por turnos)','Todas las salsas, toppings y frutas','Empaques y servilletas personalizadas','Coordinación previa del evento'] }
+  };
+  const WA = '573003477505';
+  const fmt = n => '$' + Math.round(n).toLocaleString('es-CO');
+
+  const $ = id => document.getElementById(id);
+  let lockedCosts = false; // si el usuario edita un campo de costo, no lo sobreescribimos al cambiar paquete
+
+  function loadDefaults(){
+    const p = PKG[$('pkg').value];
+    $('cFood').value   = p.food;
+    $('cStaff').value  = p.staff;
+    $('cTransp').value = p.transp;
+    $('cSupp').value   = p.supp;
+  }
+
+  function calc(){
+    const p = PKG[$('pkg').value];
+    const ppl    = Math.max(0, +$('ppl').value || 0);
+    const xr     = Math.max(0, +$('xrounds').value || 0);
+    const xh     = Math.max(0, +$('xhours').value || 0);
+    const cFood  = +$('cFood').value || 0;
+    const cStaff = +$('cStaff').value || 0;
+    const cTransp= +$('cTransp').value || 0;
+    const cSupp  = +$('cSupp').value || 0;
+    const cXr    = +$('cXround').value || 0;
+    const cXh    = +$('cXhour').value || 0;
+
+    // ── INGRESOS ──
+    const extraPpl = Math.max(0, ppl - p.inc);
+    const addRev   = extraPpl * p.addPpl;
+    const xrRev    = xr * p.xroundPrice;
+    const xhRev    = xh * (p.xroundPrice >= 250000 ? 120000 : 100000); // precio hora extra
+    const total    = p.base + addRev + xrRev + xhRev;
+
+    // ── COSTOS ──
+    const kFood   = ppl * cFood;
+    const kXround = xr * ppl * cXr;
+    const kXhour  = xh * cXh;
+    const kTotal  = kFood + kXround + cStaff + cTransp + cSupp + kXhour;
+
+    const profit = total - kTotal;
+    const pct = total > 0 ? (profit / total) * 100 : 0;
+
+    // ── PINTAR INGRESOS ──
+    $('rBase').textContent = fmt(p.base);
+    $('rAddLbl').textContent = `Personas adicionales (${extraPpl} × ${fmt(p.addPpl)})`;
+    $('rAdd').textContent = fmt(addRev);
+    $('rXrLbl').textContent = `Rondas extra (${xr} × ${fmt(p.xroundPrice)})`;
+    $('rXr').textContent = fmt(xrRev);
+    $('rXhLbl').textContent = `Horas extra (${xh})`;
+    $('rXh').textContent = fmt(xhRev);
+    $('rTotal').textContent = fmt(total);
+    $('rPerPerson').textContent = ppl > 0 ? `≈ ${fmt(total/ppl)} por persona` : '';
+
+    // ── PINTAR COSTOS ──
+    $('kFood').textContent   = fmt(kFood);
+    $('kXround').textContent = fmt(kXround);
+    $('kStaff').textContent  = fmt(cStaff);
+    $('kTransp').textContent = fmt(cTransp);
+    $('kSupp').textContent   = fmt(cSupp);
+    $('kXhour').textContent  = fmt(kXhour);
+    $('kTotal').textContent  = fmt(kTotal);
+
+    // ── MARGEN ──
+    $('mProfit').textContent = fmt(profit);
+    $('mPct').textContent = `Margen ${pct.toFixed(1)}%`;
+    const box = $('marginBox');
+    box.className = 'margin-box ' + (pct >= 35 ? 'good' : pct >= 20 ? 'warn' : 'bad');
+
+    // ── HINT PERSONAS ──
+    if (ppl < p.inc) $('pplHint').textContent = `El paquete cubre hasta ${p.inc}. Con menos personas el margen baja (costos fijos iguales).`;
+    else if (extraPpl > 0) $('pplHint').textContent = `${extraPpl} persona(s) adicional(es) sobre las ${p.inc} incluidas.`;
+    else $('pplHint').textContent = `Justo en el cupo incluido (${p.inc}).`;
+
+    // ── WHATSAPP (texto para cliente: sin costos) ──
+    const msg = `Hola Dulce Street 🐻 Cotización de evento:%0A`+
+      `• Paquete: ${p.name}%0A`+
+      `• Personas: ${ppl}%0A`+
+      (xr ? `• Rondas extra: ${xr}%0A` : '')+
+      (xh ? `• Horas extra: ${xh}%0A` : '')+
+      `• Total: ${fmt(total)}`;
+    $('waLink').href = `https://wa.me/${WA}?text=${msg}`;
+
+    // ── ANTICIPO / SALDO ──
+    const depPct = Math.min(100, Math.max(0, +$('deposit').value || 0));
+    const deposit = total * depPct / 100;
+    const balance = total - deposit;
+    $('rDepLbl').textContent = `Anticipo para reservar (${depPct}%)`;
+    $('rDep').textContent = fmt(deposit);
+    $('rBal').textContent = fmt(balance);
+
+    // ── DOCUMENTO PARA EL CLIENTE ──
+    const dateVal = $('evDate').value;
+    const dateTxt = dateVal ? new Date(dateVal + 'T00:00').toLocaleDateString('es-CO',{day:'numeric',month:'long',year:'numeric'}) : 'por confirmar';
+    $('pPkgName').textContent = p.name;
+    $('pMeta').textContent = `${ppl} personas · ${p.hours} horas de servicio · Fecha: ${dateTxt}`;
+    $('pIncludes').innerHTML = p.includes.map(i => `<div class="p-inc">${i}</div>`).join('');
+    $('pBaseLbl').textContent = `Paquete ${p.name} (hasta ${p.inc} personas)`;
+    $('pBase').textContent = fmt(p.base);
+    $('pAddLbl').textContent = `Personas adicionales (${extraPpl})`;
+    $('pAdd').textContent = fmt(addRev);
+    $('pAddRow').style.display = extraPpl > 0 ? 'flex' : 'none';
+    $('pXrLbl').textContent = `Rondas extra (${xr})`;
+    $('pXr').textContent = fmt(xrRev);
+    $('pXrRow').style.display = xr > 0 ? 'flex' : 'none';
+    $('pXhLbl').textContent = `Horas extra (${xh})`;
+    $('pXh').textContent = fmt(xhRev);
+    $('pXhRow').style.display = xh > 0 ? 'flex' : 'none';
+    $('pTotal').textContent = fmt(total);
+    $('pDepLbl').textContent = `Anticipo para reservar la fecha (${depPct}%)`;
+    $('pDep').textContent = fmt(deposit);
+    $('pBal').textContent = fmt(balance);
+  }
+
+  ['pkg','ppl','xrounds','xhours','deposit','evDate','cFood','cStaff','cTransp','cSupp','cXround','cXhour']
+    .forEach(id => $(id).addEventListener('input', calc));
+
+  $('pkg').addEventListener('change', () => { loadDefaults(); calc(); });
+  $('printBtn').addEventListener('click', () => { calc(); window.print(); });
+
+  loadDefaults();
+  calc();
+</script>
+</body>
+</html>

@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <meta name="description" content="Obleas y Mini Pancakes artesanales en Caldas, Antioquia. Personalizados, frescos y a domicilio. Llévanos también a tu próximo evento: bodas, cumpleaños, grados y más."/>
+  <title>Dulce Street | Obleas y Mini Pancakes en Caldas, Antioquia</title>
+  <meta property="og:title" content="Dulce Street | Obleas y Mini Pancakes en Caldas, Antioquia"/>
+  <meta property="og:description" content="Postres artesanales personalizados a domicilio en Caldas, Antioquia. Obleas, Mini Pancakes y carrito para eventos especiales."/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:site_name" content="Dulce Street"/>
+  <meta name="keywords" content="obleas Caldas Antioquia, mini pancakes domicilio Caldas, postres a domicilio Antioquia, carrito de postres eventos, obleas premium Colombia, dulce street"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --bg:#0A0908;--card:#131210;--card-border:#252219;
+      --gold:#D4A853;--copper:#C8916A;--cream:#F0E6D3;
+      --muted:#7A7060;--dim:#3A3528;--green:#6DBF8A;--red:#C46058;
+    }
+    html{scroll-behavior:smooth}
+    body{background:var(--bg);color:var(--cream);font-family:'Inter',sans-serif;line-height:1.65;overflow-x:hidden}
+    h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:500;line-height:1.15}
+    img{max-width:100%;display:block}
+
+    /* ── UTILITIES ── */
+    .wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+    .label{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+    .h2{font-size:clamp(30px,5vw,52px);color:var(--cream);margin-bottom:14px}
+    .sub{font-size:16px;color:var(--muted);max-width:560px;line-height:1.7}
+    section{padding:100px 24px}
+    .sh{margin-bottom:56px}
+
+    /* ── BUTTONS ── */
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 26px;border-radius:10px;font-family:'Inter',sans-serif;font-size:14px;font-weight:500;letter-spacing:.02em;cursor:pointer;text-decoration:none;transition:all .25s;border:none;white-space:nowrap;line-height:1}
+    .btn-gold{background:var(--gold);color:var(--bg)}
+    .btn-gold:hover{background:#E8BA5F;transform:translateY(-1px);box-shadow:0 8px 24px rgba(212,168,83,.3)}
+    .btn-outline{background:transparent;color:var(--cream);border:1px solid var(--card-border)}
+    .btn-outline:hover{border-color:var(--gold);color:var(--gold)}
+    .btn-ghost{background:transparent;color:var(--gold);border:1px solid var(--gold)}
+    .btn-ghost:hover{background:rgba(212,168,83,.1)}
+    .btn-green{background:var(--green);color:#0A0908;font-weight:600}
+    .btn-green:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(109,191,138,.3)}
+
+    /* ── ANIMATIONS ── */
+    .fi{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+    .fi.vis{opacity:1;transform:none}
+    .fi-1{transition-delay:.1s}.fi-2{transition-delay:.2s}.fi-3{transition-delay:.3s}.fi-4{transition-delay:.4s}
+
+    /* ── NAVBAR ── */
+    nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:22px 40px;background:transparent;backdrop-filter:blur(0px);-webkit-backdrop-filter:blur(0px);transition:background-color .3s ease,backdrop-filter .3s ease,-webkit-backdrop-filter .3s ease;will-change:background-color}
+    nav::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:var(--card-border);opacity:0;transition:opacity .3s ease;pointer-events:none}
+    nav.scrolled{background:rgba(10,9,8,.93);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+    nav.scrolled::after{opacity:1}
+    .nav-logo{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:600;color:var(--gold);text-decoration:none}
+    .nav-links{display:flex;align-items:center;gap:30px;list-style:none}
+    .nav-links a{color:var(--cream);text-decoration:none;font-size:14px;opacity:.78;transition:all .2s}
+    .nav-links a:hover{opacity:1;color:var(--gold)}
+    .nav-right{display:flex;align-items:center;gap:16px}
+    .burger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px}
+    .burger span{display:block;width:22px;height:1.5px;background:var(--cream);transition:all .3s;transform-origin:center}
+    .burger.open span:nth-child(1){transform:rotate(45deg) translate(4.5px,4.5px)}
+    .burger.open span:nth-child(2){opacity:0;transform:scaleX(0)}
+    .burger.open span:nth-child(3){transform:rotate(-45deg) translate(4.5px,-4.5px)}
+    .mob-menu{display:none;position:fixed;inset:0;z-index:99;background:rgba(10,9,8,.97);backdrop-filter:blur(20px);padding:110px 40px 40px;flex-direction:column;gap:4px;overflow-y:auto}
+    .mob-menu.open{display:flex}
+    .mob-menu a{color:var(--cream);text-decoration:none;font-family:'Cormorant Garamond',serif;font-size:36px;padding:14px 0;border-bottom:1px solid var(--card-border);transition:color .2s}
+    .mob-menu a:hover{color:var(--gold)}
+    .mob-cta{margin-top:28px;align-self:center;font-size:13px;padding:11px 28px;border-bottom:none !important}
+
+    /* ── HERO ── */
+    .hero{position:relative;width:100%;height:100vh;min-height:600px;overflow:hidden;display:flex;align-items:center;justify-content:flex-start}
+
+    /* Video fondo full-bleed */
+    .hero-video-bg{position:absolute;top:0;left:0;width:100%;height:100%;z-index:0}
+    .hero-video-bg video{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);min-width:100%;min-height:100%;width:auto;height:auto;object-fit:cover;object-position:center center}
+    .hero-overlay{position:absolute;top:0;left:0;width:100%;height:100%;background:linear-gradient(to right,rgba(10,9,8,.85) 0%,rgba(10,9,8,.70) 35%,rgba(10,9,8,.35) 60%,rgba(10,9,8,.10) 100%);z-index:1}
+
+    /* Texto encima del video */
+    .hero-content{position:relative;z-index:2;width:100%;max-width:1200px;margin:0 auto;padding:0 80px;display:flex;align-items:center}
+    .hero-text{max-width:600px;display:flex;flex-direction:column;gap:0}
+
+    .hero-location{display:block;font-size:11px;letter-spacing:4px;color:#7A7060;margin-bottom:16px;font-family:'Inter',sans-serif;opacity:0;animation:fadeInUp .8s ease .3s forwards}
+    .hero-title{font-family:'Cormorant Garamond',serif;font-size:86px;font-weight:300;color:#F0E6D3;line-height:1.0;margin:0 0 16px;text-shadow:0 2px 40px rgba(0,0,0,.8),0 0 80px rgba(0,0,0,.5);opacity:0;animation:fadeInUp .8s ease .5s forwards}
+    .hero-tagline{font-size:11px;letter-spacing:3px;color:#C8916A;margin:0 0 24px;font-family:'Inter',sans-serif;opacity:0;animation:fadeInUp .8s ease .7s forwards}
+    .hero-phrase{font-family:'Cormorant Garamond',serif;font-size:24px;font-style:italic;color:#F0E6D3;margin:0 0 16px;text-shadow:0 2px 20px rgba(0,0,0,.8);opacity:0;animation:fadeInUp .8s ease .9s forwards}
+    .hero-sub{font-size:15px;color:#BDB5A5;line-height:1.7;margin:0 0 40px;font-family:'Inter',sans-serif;opacity:0;animation:fadeInUp .8s ease 1.1s forwards}
+    .hero-buttons{display:flex;gap:16px;flex-wrap:wrap;opacity:0;animation:fadeInUp .8s ease 1.3s forwards}
+
+    .btn-primary{background:#D4A853;color:#0A0908;padding:14px 32px;border-radius:8px;font-weight:600;font-size:14px;text-decoration:none;font-family:'Inter',sans-serif;transition:all .3s ease;border:none;display:inline-block}
+    .btn-primary:hover{background:#E8C47A;transform:translateY(-2px)}
+    .btn-secondary{background:transparent;color:#D4A853;padding:14px 32px;border-radius:8px;font-weight:500;font-size:14px;text-decoration:none;font-family:'Inter',sans-serif;border:1px solid #D4A853;transition:all .3s ease;display:inline-block}
+    .btn-secondary:hover{background:rgba(212,168,83,.1);transform:translateY(-2px)}
+
+    /* Scroll indicator */
+    .hero-scroll{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);z-index:3;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;animation:scrollBounce 2s ease-in-out infinite}
+    .hero-scroll span{font-size:18px;color:#7A7060}
+    .hero-scroll p{font-size:10px;letter-spacing:2px;color:#7A7060;font-family:'Inter',sans-serif;white-space:nowrap;margin:0}
+
+    @keyframes fadeInUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes scrollBounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(6px)}}
+
+    /* ── NOSOTROS ── */
+    .nos-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;max-width:1200px;margin:0 auto}
+    .nos-text p{font-size:16px;color:var(--muted);line-height:1.8;margin-bottom:0}
+    .nos-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:32px}
+    .nos-col{background:var(--card);border:1px solid var(--card-border);border-radius:12px;padding:22px;transition:border-color .3s}
+    .nos-col:hover{border-color:var(--dim)}
+    .nos-icon{color:var(--gold);font-size:18px;margin-bottom:10px}
+    .nos-col h4{font-family:'Cormorant Garamond',serif;font-size:22px;margin-bottom:8px;color:var(--cream)}
+    .nos-col p{font-size:13px;color:var(--muted);line-height:1.65}
+    .dulcito-card{background:var(--card);border:1px solid var(--card-border);border-radius:14px;padding:56px 32px;text-align:center;position:relative;overflow:hidden;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center}
+    .dulcito-card::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(212,168,83,.07) 0%,transparent 68%);pointer-events:none}
+    .dulcito-emo{width:120px;height:auto;display:block;margin:0 auto 18px}
+    .dulcito-card p{font-family:'Cormorant Garamond',serif;font-size:22px;font-style:italic;color:var(--cream);line-height:1.5;position:relative;z-index:1}
+
+    /* ── MENU ── */
+    .menu-header-cta{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+    /* Strip de ingredientes disponibles */
+    .ing-strip{display:flex;align-items:center;flex-wrap:wrap;gap:14px;padding:18px 22px;background:rgba(212,168,83,.04);border:1px solid rgba(212,168,83,.1);border-radius:12px;margin-bottom:40px}
+    .ing-label{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.14em;white-space:nowrap;flex-shrink:0}
+    .ing-chips{display:flex;flex-wrap:wrap;gap:8px;flex:1}
+    .ing-chip{font-size:12px;color:var(--cream);background:rgba(255,255,255,.04);border:1px solid var(--card-border);border-radius:100px;padding:5px 12px;white-space:nowrap;transition:background .2s,border-color .2s;cursor:default}
+    .ing-chip:hover{background:rgba(212,168,83,.08);border-color:rgba(212,168,83,.22)}
+    .menu-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:48px;align-items:start}
+    .mitem-ph{width:52px;height:52px;border-radius:8px;flex-shrink:0;background:var(--dim);border:1px solid var(--card-border);display:flex;align-items:center;justify-content:center;font-size:22px}
+    /* ── Card contenedor ── */
+    .mc{background:var(--card);border:1px solid var(--card-border);border-radius:16px;overflow:hidden;cursor:pointer;transition:border-color .3s,box-shadow .3s,transform .25s}
+    .mc:hover{border-color:rgba(212,168,83,.22);box-shadow:0 8px 32px rgba(0,0,0,.28);transform:translateY(-2px)}
+    .mc.open{border-color:rgba(212,168,83,.38);box-shadow:0 4px 20px rgba(212,168,83,.06);transform:translateY(-2px)}
+    /* ── Cabecera ── */
+    .mc-head{padding:22px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px;user-select:none}
+    /* Emoji con contenedor badge */
+    .mc-emo{width:50px;height:50px;border-radius:12px;background:rgba(212,168,83,.07);border:1px solid rgba(212,168,83,.12);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .3s,border-color .3s;overflow:hidden;padding:5px}
+    .mc-emo img{width:100%;height:100%;object-fit:contain}
+    .mc.open .mc-emo{background:rgba(212,168,83,.13);border-color:rgba(212,168,83,.3)}
+    .mc-info{flex:1;min-width:0}
+    .mc-title{font-family:'Cormorant Garamond',serif;font-size:24px;color:var(--cream);margin-bottom:5px;line-height:1.2}
+    /* Descripción truncada a 2 líneas — sin "corte" visual */
+    .mc-desc{font-size:13px;color:var(--muted);line-height:1.58;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    /* Flecha en pill */
+    .mc-arrow{color:var(--gold);font-size:15px;transition:transform .35s ease;flex-shrink:0;width:28px;height:28px;border-radius:50%;background:rgba(212,168,83,.08);display:flex;align-items:center;justify-content:center;border:1px solid rgba(212,168,83,.14);transition:transform .35s ease,background .3s,border-color .3s}
+    .mc.open .mc-arrow{transform:rotate(180deg);background:rgba(212,168,83,.16);border-color:rgba(212,168,83,.3)}
+    /* ── Cuerpo colapsable — FIX: borde transparente cuando cerrado ── */
+    .mc-body{display:grid;grid-template-rows:0fr;overflow:hidden;transition:grid-template-rows .4s ease}
+    .mc.open .mc-body{grid-template-rows:1fr}
+    .mc-inner{min-height:0;padding:0 20px;border-top:0 solid transparent;transition:padding .4s ease,border-top-width .1s,border-top-color .3s}
+    .mc.open .mc-inner{padding:20px 20px 24px;border-top:1px solid var(--card-border)}
+    .mc-cta{padding-top:14px;margin-top:4px;border-top:1px solid var(--card-border);display:flex;justify-content:center}
+    .btn-sm{padding:9px 18px;font-size:13px}
+    .mcat{font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin:18px 0 10px}
+    .mcat:first-child{margin-top:0}
+    .mitem{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 10px;border-bottom:1px solid rgba(58,53,40,.4);cursor:pointer;border-radius:8px;transition:background .18s}
+    .mitem:hover{background:rgba(212,168,83,.07)}
+    .mitem-img{width:52px;height:52px;border-radius:8px;object-fit:cover;flex-shrink:0}
+    .mitem:last-child{border-bottom:none}
+    .mitem-l{flex:1}
+    .mitem-name{font-size:14px;color:var(--cream)}
+    .mitem-d{font-size:12px;color:var(--muted);margin-top:2px}
+    .mitem-p{font-size:15px;color:var(--gold);font-weight:500;margin-left:16px;white-space:nowrap}
+    .tops-box{background:var(--card);border:1px solid var(--card-border);border-radius:14px;padding:32px;margin-bottom:28px}
+    .tops-box-title{font-family:'Cormorant Garamond',serif;font-size:26px;color:var(--cream);margin-bottom:22px}
+    .tops-group{margin-bottom:20px}
+    .tops-group:last-child{margin-bottom:0}
+    .tops-glabel{font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+    .pills{display:flex;flex-wrap:wrap;gap:8px}
+    .pill{padding:6px 14px;background:var(--bg);border:1px solid var(--card-border);border-radius:100px;font-size:13px;color:var(--cream);text-decoration:none;display:inline-flex;align-items:center;gap:4px;transition:border-color .2s,background .2s}
+    .pill-g{color:var(--gold);font-weight:500}
+    a.pill:hover{border-color:var(--gold);background:rgba(212,168,83,.07)}
+    .menu-actions{display:flex;gap:16px;flex-wrap:wrap;margin-top:32px}
+
+    /* ── EVENTOS ── */
+    .sec-eventos{background:#0F0E0B}
+    .ev-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-bottom:48px;align-items:stretch;min-width:0}
+    .evc{background:var(--card);border:1px solid var(--card-border);border-radius:14px;padding:32px 26px;transition:transform .3s,box-shadow .3s;display:flex;flex-direction:column;min-width:0;overflow:hidden}
+    .evc .ev-list li{overflow-wrap:break-word;word-break:break-word}
+    .evc:hover{transform:translateY(-4px);box-shadow:0 10px 36px rgba(0,0,0,.25)}
+    .evc.pop{border-color:rgba(212,168,83,.4);box-shadow:0 4px 24px rgba(212,168,83,.1)}
+    .evc.pop:hover{transform:translateY(-4px)}
+    .evc > a.btn{margin-top:auto}
+    .ev-badge{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;padding:5px 12px;border-radius:100px;margin-bottom:18px}
+    .badge-e{background:var(--dim);color:var(--muted)}
+    .badge-p{background:rgba(212,168,83,.15);color:var(--gold)}
+    .badge-w{background:rgba(200,145,106,.15);color:var(--copper)}
+    .ev-name{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--cream);margin-bottom:6px}
+    .ev-price{font-size:28px;font-weight:600;color:var(--gold);margin-bottom:3px}
+    .ev-for{font-size:13px;color:var(--muted);margin-bottom:24px}
+    .ev-list{list-style:none;margin-bottom:28px}
+    .ev-list li{font-size:13px;color:var(--cream);padding:7px 0;border-bottom:1px solid rgba(58,53,40,.35);display:flex;align-items:flex-start;gap:9px;line-height:1.5}
+    .ev-list li:last-child{border-bottom:none}
+    .ev-star{color:var(--gold);flex-shrink:0}
+    /* Eventos — base + por persona */
+    .ev-price-base{font-size:32px;font-weight:600;color:var(--gold);line-height:1;margin-bottom:6px}
+    .ev-price-base small{font-size:14px;font-weight:400;color:var(--muted)}
+    .ev-includes-ppl{font-size:13px;color:var(--cream);margin-bottom:12px}
+    .ev-includes-ppl b{color:var(--gold)}
+    .ev-add-pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;color:var(--gold);background:rgba(212,168,83,.1);border:1px solid rgba(212,168,83,.22);border-radius:100px;padding:5px 13px;margin-bottom:20px}
+    .ev-stats{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px;color:var(--muted);padding:14px 0;border-top:1px solid rgba(58,53,40,.35);border-bottom:1px solid rgba(58,53,40,.35);margin-bottom:18px}
+    .ev-stats b{color:var(--cream);font-weight:500}
+    .ev-sec-label{font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+    .ev-tags{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:22px}
+    .ev-tag{font-size:11.5px;color:var(--cream);background:rgba(255,255,255,.04);border:1px solid var(--card-border);border-radius:100px;padding:4px 11px}
+    .ev-rounds-ex{font-size:12px;color:var(--gold);background:rgba(212,168,83,.06);border:1px solid rgba(212,168,83,.12);border-radius:8px;padding:10px 12px;margin-bottom:18px;line-height:1.55}
+    .ev-stats img,.ev-rounds-ex img{display:inline;vertical-align:middle;height:1.2em;width:auto}
+    .btn img{display:inline!important;vertical-align:middle}
+    .ev-opt{margin-bottom:24px;padding-top:16px;border-top:1px dashed rgba(58,53,40,.55)}
+    .ev-opt-row{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--muted);padding:5px 0}
+    .ev-opt-row b{color:var(--cream);font-weight:500;white-space:nowrap}
+    .ev-disclaimer{text-align:center;max-width:640px;margin:0 auto 52px;font-size:13px;color:var(--muted);line-height:1.7}
+    .ev-disclaimer b{color:var(--cream);font-weight:500}
+    .trust{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--card-border);border:1px solid var(--card-border);border-radius:14px;overflow:hidden;margin-bottom:44px;max-width:1200px;margin-left:auto;margin-right:auto}
+    .trust-item{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding:28px 20px;background:var(--card);transition:background .25s}
+    .trust-item:hover{background:#191710}
+    .trust-icon-wrap{width:42px;height:42px;border-radius:50%;background:rgba(212,168,83,.1);border:1px solid rgba(212,168,83,.2);display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:16px;transition:background .25s,border-color .25s}
+    .trust-item:hover .trust-icon-wrap{background:rgba(212,168,83,.18);border-color:rgba(212,168,83,.4)}
+    .trust-txt{font-size:13px;color:var(--cream);font-weight:500;line-height:1.45}
+    .ev-cta{display:flex;justify-content:center;margin-top:8px}
+    .btn-ev-wa{font-size:15px;padding:15px 36px}
+
+    /* ── GALERÍA ── */
+    .gal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:36px}
+    .gal-item{aspect-ratio:1;background:#1A1408;border:1px solid rgba(212,168,83,.18);border-radius:12px;overflow:hidden;position:relative;cursor:pointer;display:flex;align-items:center;justify-content:center}
+    .gal-item::before{content:'';position:absolute;inset:0;background:rgba(10,9,8,.72);opacity:0;transition:opacity .3s;z-index:1}
+    .gal-item:hover::before{opacity:1}
+    .gal-emo{font-size:52px;transition:transform .3s;z-index:0}
+    .gal-item:hover .gal-emo{transform:scale(1.15)}
+    .gal-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;transition:transform .4s ease}
+    .gal-item:hover .gal-img{transform:scale(1.06)}
+    .gal-ov{position:absolute;inset:0;z-index:2;display:flex;align-items:flex-end;padding:18px;opacity:0;transition:opacity .3s}
+    .gal-item:hover .gal-ov{opacity:1}
+    .gal-ov span{font-size:14px;color:var(--cream);font-weight:500}
+    .gal-cta{text-align:center}
+    .gal-cta p{color:var(--muted);margin-bottom:18px;font-size:15px}
+
+    /* ── DULCITO ── */
+    .dulcito-sec{max-width:1200px;margin:0 auto}
+    .dulcito-sec-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+    .dulcito-ph{background:var(--card);border:1px solid var(--card-border);border-radius:14px;aspect-ratio:4/5;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden}
+    .dulcito-ph::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(212,168,83,.05) 0%,transparent 70%);pointer-events:none}
+    .dulcito-ph-emo{width:130px;height:auto;display:block;margin-bottom:18px}
+    .dulcito-ph p{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:20px;color:var(--muted);padding:0 24px}
+    .dulcito-txt .h2{margin-bottom:22px}
+    .dulcito-txt p{font-size:16px;color:var(--muted);line-height:1.85;margin-bottom:14px}
+    .dulcito-txt p strong{color:var(--cream)}
+    .d-small{font-size:14px;color:var(--dim);margin-bottom:28px!important}
+    .dulcito-btns{display:flex;gap:14px;flex-wrap:wrap}
+
+    /* ── CONTACTO ── */
+    .cto-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;max-width:1200px;margin:0 auto}
+    .form-group{margin-bottom:18px}
+    .form-group label{display:block;font-size:12px;font-weight:500;color:var(--muted);margin-bottom:7px;text-transform:uppercase;letter-spacing:.09em}
+    .form-group input,.form-group select,.form-group textarea{width:100%;padding:13px 15px;background:var(--card);border:1px solid var(--card-border);border-radius:10px;color:var(--cream);font-family:'Inter',sans-serif;font-size:14px;outline:none;transition:border-color .25s;-webkit-appearance:none;appearance:none}
+    .form-group select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%237A7060' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:38px;cursor:pointer}
+    .form-group select option{background:var(--card)}
+    .form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--gold)}
+    .form-group textarea{resize:vertical;min-height:96px}
+    .form-note{font-size:12px;color:var(--muted);margin-top:10px;opacity:.7;line-height:1.6}
+    .cto-info{padding-top:8px}
+    .cto-info-title{font-family:'Cormorant Garamond',serif;font-size:30px;color:var(--cream);margin-bottom:28px}
+    .cto-ch{display:flex;align-items:center;gap:14px;padding:16px 0;border-bottom:1px solid var(--card-border);text-decoration:none;transition:opacity .2s}
+    .cto-ch:last-of-type{border-bottom:none}
+    .cto-ch:hover .cto-ch-name{color:var(--gold)}
+    .cto-ch-ico{width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+    .ico-wa{background:rgba(109,191,138,.15)}
+    .ico-ig{background:rgba(212,168,83,.1)}
+    .ico-tt{background:rgba(58,53,40,.5)}
+    .cto-ch-name{font-size:15px;font-weight:500;color:var(--cream);transition:color .2s;display:block}
+    .cto-ch-handle{font-size:13px;color:var(--muted);display:block}
+    .cto-hours{margin-top:28px;padding:18px;background:var(--card);border:1px solid var(--card-border);border-radius:12px}
+    .cto-hours p{font-size:13px;color:var(--muted);line-height:1.75}
+
+    /* ── FOOTER ── */
+    footer{background:#070605;border-top:1px solid var(--card-border);padding:80px 40px 40px}
+    .ft-grid{max-width:1200px;margin:0 auto 56px;display:grid;grid-template-columns:2fr 1fr 1fr 1.5fr;gap:56px}
+    .ft-logo{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:600;color:var(--gold);display:block;margin-bottom:10px;text-decoration:none}
+    .ft-tag{font-style:italic;font-family:'Cormorant Garamond',serif;font-size:16px;color:var(--muted);margin-bottom:6px}
+    .ft-sub{font-size:13px;color:var(--dim);margin-bottom:3px}
+    .ft-col-t{font-size:11px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-bottom:18px}
+    .ft-links{list-style:none;display:flex;flex-direction:column;gap:10px}
+    .ft-links a{font-size:13px;color:var(--muted);text-decoration:none;transition:color .2s}
+    .ft-links a:hover{color:var(--cream)}
+    .ft-hs p{font-size:13px;color:var(--muted);line-height:1.85}
+    .ft-bot{max-width:1200px;margin:0 auto;padding-top:28px;border-top:1px solid var(--card-border);text-align:center;font-size:13px;color:var(--dim)}
+
+    /* ── FLOATING WA ── */
+    .wa-float{position:fixed;bottom:60px;right:30px;z-index:200;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+    .wa-tip{background:var(--card);border:1px solid var(--card-border);border-radius:8px;padding:8px 13px;font-size:13px;color:var(--cream);white-space:nowrap;opacity:0;transform:translateY(4px);transition:all .25s;pointer-events:none}
+    .wa-float:hover .wa-tip{opacity:1;transform:translateY(0)}
+    .wa-btn{width:54px;height:54px;background:var(--green);border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:26px;box-shadow:0 4px 18px rgba(109,191,138,.35);transition:transform .25s,box-shadow .25s}
+    .wa-btn:hover{transform:scale(1.08);box-shadow:0 6px 26px rgba(109,191,138,.5)}
+
+    /* ── RESPONSIVE ── */
+    @media(max-width:1024px){
+      .nos-grid{grid-template-columns:1fr}
+      .dulcito-sec-grid{grid-template-columns:1fr}
+      .cto-grid{grid-template-columns:1fr}
+      .ft-grid{grid-template-columns:1fr 1fr;gap:40px}
+      .trust{grid-template-columns:repeat(2,1fr)}
+      .menu-cards{grid-template-columns:repeat(2,1fr)}
+    }
+    @media(max-width:1050px){
+      .ev-cards{grid-template-columns:1fr;max-width:520px;margin-left:auto;margin-right:auto}
+      .evc.pop{transform:none}
+    }
+    @media(max-width:768px){
+      .ev-cards{max-width:100%}
+      section{padding:70px 20px}
+      nav{padding:18px 20px}
+      .nav-links,.nav-right .btn{display:none}
+      .burger{display:flex}
+      .nos-cols{grid-template-columns:1fr}
+      .menu-cards{grid-template-columns:1fr}
+      .gal-grid{grid-template-columns:repeat(2,1fr)}
+      .ft-grid{grid-template-columns:1fr;gap:32px}
+      footer{padding:60px 20px 40px}
+      .trust{grid-template-columns:repeat(2,1fr);margin-bottom:32px}
+      .trust-item{padding:22px 16px}
+      .ev-cta a.btn{font-size:14px;padding:13px 24px;width:auto}
+      .menu-actions{flex-direction:column}
+      .ing-strip{flex-direction:column;align-items:flex-start}
+      .menu-header-cta{justify-content:center}
+      /* Hero mobile — texto abajo, overlay vertical */
+      .hero{align-items:flex-end}
+      .hero-overlay{background:linear-gradient(to bottom,rgba(10,9,8,.30) 0%,rgba(10,9,8,.75) 50%,rgba(10,9,8,.92) 100%)}
+      .hero-content{padding:0 24px 80px;align-items:flex-end}
+      .hero-text{max-width:100%}
+      .hero-title{font-size:52px}
+      .hero-phrase{font-size:18px}
+      .hero-sub{font-size:14px}
+      .hero-buttons{flex-direction:column;gap:12px}
+      .btn-primary,.btn-secondary{text-align:center;width:100%}
+    }
+    @media(max-width:480px){
+      .gal-grid{grid-template-columns:repeat(2,1fr)}
+      .dulcito-btns{flex-direction:column}
+      .hero-title{font-size:42px}
+      .hero-content{padding:0 20px 70px}
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════
+     NAVBAR
+═══════════════════════════════════════════ -->
+<nav id="navbar">
+  <a href="index.html" class="nav-logo">Dulce Street</a>
+  <ul class="nav-links">
+    <li><a href="#menu">Menú</a></li>
+    <li><a href="#eventos">Eventos</a></li>
+    <li><a href="#nosotros">Nosotros</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="#eventos" class="btn btn-gold">Cotizar evento</a>
+    <button class="burger" id="burger" aria-label="Menú">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mob-menu" id="mobMenu">
+  <a href="#menu" class="mob-link">Menú</a>
+  <a href="#eventos" class="mob-link">Eventos</a>
+  <a href="#nosotros" class="mob-link">Nosotros</a>
+  <a href="#contacto" class="mob-link">Contacto</a>
+  <a href="#eventos" class="btn btn-gold mob-cta">Cotizar evento</a>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     HERO
+═══════════════════════════════════════════ -->
+<section class="hero">
+
+  <!-- VIDEO DE FONDO FULL BLEED -->
+  <div class="hero-video-bg">
+    <video
+      autoplay
+      loop
+      muted
+      playsinline
+      preload="auto"
+      poster="assets/oblea-poster.jpg">
+      <source src="assets/oblea-hero.mp4" type="video/mp4">
+    </video>
+    <div class="hero-overlay"></div>
+  </div>
+
+  <!-- TEXTO ENCIMA DEL VIDEO -->
+  <div class="hero-content">
+    <div class="hero-text">
+      <span class="hero-location">CALDAS, ANTIOQUIA · COLOMBIA</span>
+      <h1 class="hero-title">Dulce Street</h1>
+      <p class="hero-tagline">OBLEAS · MINI PANCAKES · ANTOJITOS</p>
+      <p class="hero-phrase">"El postre que no puedes dejar de mostrar."</p>
+      <p class="hero-sub">Obleas y Mini Pancakes artesanales en Caldas, Antioquia.<br>A domicilio · Para tu evento especial.</p>
+      <div class="hero-buttons">
+        <a href="#menu" class="btn-primary">Ver el menú</a>
+        <a href="#eventos" class="btn-secondary">Cotizar mi evento</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCROLL INDICATOR -->
+  <div class="hero-scroll" onclick="document.getElementById('nosotros').scrollIntoView({behavior:'smooth'})">
+    <span>↓</span>
+    <p>Descubre Dulce Street</p>
+  </div>
+
+</section>
+
+<!-- ═══════════════════════════════════════════
+     NOSOTROS
+═══════════════════════════════════════════ -->
+<section id="nosotros">
+  <div class="nos-grid">
+    <div>
+      <div class="sh fi">
+        <span class="label">Nuestra historia</span>
+        <h2 class="h2">No somos un carrito normal.</h2>
+        <p class="sub">Dulce Street nació de una decisión simple: hacer los postres que siempre amamos, pero de una forma que nunca habías visto en la calle.</p>
+      </div>
+      <div class="nos-cols">
+        <div class="nos-col fi fi-1">
+          <div class="nos-icon">✦</div>
+          <h4>El producto</h4>
+          <p>Ingredientes seleccionados, presentación premium, sabores que conoces elevados a otro nivel.</p>
+        </div>
+        <div class="nos-col fi fi-2">
+          <div class="nos-icon">✦</div>
+          <h4>La experiencia</h4>
+          <p>Cada detalle del carrito, los empaques y el servicio está diseñado para crear un momento memorable.</p>
+        </div>
+        <div class="nos-col fi fi-3">
+          <div class="nos-icon">✦</div>
+          <h4>La marca</h4>
+          <p>Una identidad visual coherente, moderna y elegante que se ve igual en la calle que en tu evento más especial.</p>
+        </div>
+      </div>
+    </div>
+    <div class="fi fi-2">
+      <div class="dulcito-card">
+        <img src="assets/osoSticker.png" alt="Dulcito" class="dulcito-emo">
+        <p>Y este es Dulcito.<br>El alma de Dulce Street.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     MENÚ
+═══════════════════════════════════════════ -->
+<section id="menu" style="background:var(--card)">
+  <div class="wrap">
+    <div class="sh fi">
+      <span class="label">Lo que preparamos</span>
+      <h2 class="h2">Nuestra carta</h2>
+      <p class="sub">Tres líneas. Un solo estándar: premium.</p>
+      <div class="menu-header-cta">
+        <a href="pedir.html" class="btn btn-gold" style="font-size:16px;padding:17px 32px">
+          <img src="assets/obleaSticker.png" alt="" style="height:1.3em;vertical-align:middle">
+          Armar mi postre y pedir &nbsp;→
+        </a>
+        <span style="font-size:13px;color:var(--muted)">Personalizado · A domicilio · Por WhatsApp</span>
+      </div>
+    </div>
+
+    <!-- Strip de ingredientes disponibles -->
+    <div class="ing-strip fi">
+      <span class="ing-label">Personaliza con</span>
+      <div class="ing-chips">
+        <span class="ing-chip">🍪 Oreo</span>
+        <span class="ing-chip">🍫 Chocolate</span>
+        <span class="ing-chip">🍓 Fresas</span>
+        <span class="ing-chip">🍯 Arequipe</span>
+        <span class="ing-chip">🫙 Nutella</span>
+        <span class="ing-chip">🥥 Coco rallado</span>
+        <span class="ing-chip">🌾 Granola</span>
+        <span class="ing-chip">🫐 Salsa de mora</span>
+        <span class="ing-chip">🍑 Duraznos</span>
+        <span class="ing-chip">⭐ Kipitos</span>
+        <span class="ing-chip">🐛 Gusanitos</span>
+        <span class="ing-chip">🍌 Banano</span>
+      </div>
+    </div>
+
+    <div class="menu-cards">
+      <!-- MINI PANCAKES -->
+      <div class="mc fi fi-1" data-card data-linea="pancakes">
+        <div class="mc-head">
+          <span class="mc-emo"><img src="assets/pancakesSticker.png" alt="Mini Pancakes"></span>
+          <div class="mc-info">
+            <div class="mc-title">Mini Pancakes</div>
+            <div class="mc-desc">Esponjosos por dentro y dorados por fuera. Cinco combinaciones para todos los antojos.</div>
+          </div>
+          <span class="mc-arrow">▾</span>
+        </div>
+        <div class="mc-body">
+          <div class="mc-inner">
+            <div class="mitem">
+              <img src="assets/miniDulcex5.jpeg" alt="Mini Dulce x5" class="mitem-img">
+              <div class="mitem-l"><div class="mitem-name">Mini Dulce x5</div><div class="mitem-d">5 minis + 1 topping + 1 salsa</div></div>
+              <div class="mitem-p">$5.000</div>
+            </div>
+            <div class="mitem">
+              <img src="assets/miniCrunchx8.jpeg" alt="Mini Crunch x8" class="mitem-img">
+              <div class="mitem-l"><div class="mitem-name">Mini Crunch x8</div><div class="mitem-d">8 minis + 2 toppings + 1 salsa</div></div>
+              <div class="mitem-p">$9.000</div>
+            </div>
+            <div class="mitem">
+              <img src="assets/miniPremiumx8.jpeg" alt="Mini Premium x8" class="mitem-img">
+              <div class="mitem-l"><div class="mitem-name">Mini Premium x8</div><div class="mitem-d">8 minis + 1 fruta + 2 toppings + 1 salsa</div></div>
+              <div class="mitem-p">$12.000</div>
+            </div>
+            <div class="mitem">
+              <img src="assets/miniVolcanox8.jpeg" alt="Mini Volcano x8" class="mitem-img">
+              <div class="mitem-l"><div class="mitem-name">Mini Volcano x8 🔥</div><div class="mitem-d">8 minis + brownie troceado + 3 toppings + 2 salsas</div></div>
+              <div class="mitem-p">$15.000</div>
+            </div>
+            <div class="mitem">
+              <img src="assets/partyStreetx25.jpeg" alt="Party Street x25" class="mitem-img">
+              <div class="mitem-l"><div class="mitem-name">Party Street x25 🎉</div><div class="mitem-d">25 minis + 3 toppings + 3 salsas + 1 fruta</div></div>
+              <div class="mitem-p">$25.000</div>
+            </div>
+            <div class="mc-cta">
+              <a href="pedir.html?linea=pancakes" class="btn btn-ghost btn-sm"><img src="assets/pancakesSticker.png" alt="" style="height:1.2em;vertical-align:middle"> Armar mis Pancakes →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- OBLEAS -->
+      <div class="mc fi fi-2" data-card data-linea="obleas">
+        <div class="mc-head">
+          <span class="mc-emo"><img src="assets/obleaSticker.png" alt="Obleas"></span>
+          <div class="mc-info">
+            <div class="mc-title">Obleas</div>
+            <div class="mc-desc">Nuestro producto estrella. Multicapa, con ingredientes premium y una presentación que no habías visto en la calle.</div>
+          </div>
+          <span class="mc-arrow">▾</span>
+        </div>
+        <div class="mc-body">
+          <div class="mc-inner">
+            <div class="mcat">Sencilla</div>
+            <div class="mitem">
+              <img src="assets/arequipeSencilla.jpeg" alt="Arequipe Sencilla" class="mitem-img">
+              <div class="mitem-l"><div class="mitem-name">Arequipe Sencilla</div><div class="mitem-d">Oblea + arequipe + queso fresco + 1 topping + 1 salsa</div></div>
+              <div class="mitem-p">$10.000</div>
+            </div>
+            <div class="mitem">
+              <img src="assets/nutellaSencilla.jpeg" alt="Nutella Sencilla" class="mitem-img">
+              <div class="mitem-l"><div class="mitem-name">Nutella Sencilla</div><div class="mitem-d">Oblea + Nutella + queso fresco + 1 topping</div></div>
+              <div class="mitem-p">$13.000</div>
+            </div>
+            <div class="mcat">Premium</div>
+            <div class="mitem">
+              <img src="assets/arequipePremium.jpeg" alt="Arequipe Premium" class="mitem-img">
+              <div class="mitem-l"><div class="mitem-name">Arequipe Premium</div><div class="mitem-d">Doble capa · crema de la casa + 1 fruta + 2 toppings + 1 salsa</div></div>
+              <div class="mitem-p">$15.000</div>
+            </div>
+            <div class="mitem">
+              <img src="assets/nutellaPremium.jpeg" alt="Nutella Premium" class="mitem-img">
+              <div class="mitem-l"><div class="mitem-name">Nutella Premium</div><div class="mitem-d">Doble capa · crema de la casa + 2 toppings + 1 salsa</div></div>
+              <div class="mitem-p">$18.000</div>
+            </div>
+            <div class="mcat">Signature</div>
+            <div class="mitem">
+              <img src="assets/dobleStreet.jpeg" alt="Doble Street" class="mitem-img">
+              <div class="mitem-l"><div class="mitem-name">Doble Street 🔥</div><div class="mitem-d">Mitad arequipe + mitad Nutella · fresas + Oreo + salsa de chocolate</div></div>
+              <div class="mitem-p">$19.000</div>
+            </div>
+            <div class="mc-cta">
+              <a href="pedir.html?linea=obleas" class="btn btn-ghost btn-sm"><img src="assets/obleaSticker.png" alt="" style="height:1.2em;vertical-align:middle"> Armar mi Oblea →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BOLIS -->
+      <div class="mc fi fi-3" data-card data-linea="bolis">
+        <div class="mc-head">
+          <span class="mc-emo"><img src="assets/bolisSticker.png" alt="Bolis"></span>
+          <div class="mc-info">
+            <div class="mc-title">Bolis</div>
+            <div class="mc-desc">Helados artesanales de autor. Tres sabores irresistibles que no vas a encontrar en ningún otro carrito.</div>
+          </div>
+          <span class="mc-arrow">▾</span>
+        </div>
+        <div class="mc-body">
+          <div class="mc-inner">
+            <div class="mitem">
+              <img src="assets/bolisFresas.jpeg" alt="Choco Berry" class="mitem-img">
+              <div class="mitem-l"><div class="mitem-name">Choco Berry</div><div class="mitem-d">Chocolate cremoso · fresas · crema suave</div></div>
+              <div class="mitem-p">$6.000</div>
+            </div>
+            <div class="mitem">
+              <img src="assets/bolisOreo.jpeg" alt="Oreo Blast" class="mitem-img">
+              <div class="mitem-l"><div class="mitem-name">Oreo Blast</div><div class="mitem-d">Crema suave · Oreo triturado · cookies and cream</div></div>
+              <div class="mitem-p">$5.500</div>
+            </div>
+            <div class="mitem">
+              <img src="assets/bolisMaracuya.jpeg" alt="Maracuyá Cream" class="mitem-img">
+              <div class="mitem-l"><div class="mitem-name">Maracuyá Cream</div><div class="mitem-d">Maracuyá · crema suave</div></div>
+              <div class="mitem-p">$6.000</div>
+            </div>
+            <div class="mc-cta">
+              <a href="pedir.html?linea=bolis" class="btn btn-ghost btn-sm"><img src="assets/bolisSticker.png" alt="" style="height:1.2em;vertical-align:middle"> Pedir Boli →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-actions fi" style="justify-content:center">
+      <a href="Dulce_Street_Menu.pdf" download class="btn btn-outline">↓ Descargar carta completa en PDF</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     EVENTOS
+═══════════════════════════════════════════ -->
+<section id="eventos" class="sec-eventos">
+  <div class="wrap">
+    <div class="sh fi" style="text-align:center;max-width:640px;margin:0 auto 56px">
+      <span class="label">Para ocasiones especiales</span>
+      <h2 class="h2">Dulce Street llega a tu evento.</h2>
+      <p class="sub" style="margin:0 auto">Bodas · Baby Showers · Cumpleaños · Grados · Corporativos · Reuniones</p>
+      <p style="margin-top:16px;font-size:15px;color:var(--muted);line-height:1.75">El mismo carrito que ves en la calle, adaptado para hacer de tu evento algo que nadie va a olvidar — ni en persona ni en las fotos.</p>
+    </div>
+
+    <div class="ev-cards">
+      <!-- DULCE MOMENTS -->
+      <div class="evc fi fi-1">
+        <span class="ev-badge badge-e">Esencial</span>
+        <div class="ev-name">Dulce Moments</div>
+        <div class="ev-price-base">$450.000 <small>base</small></div>
+        <div class="ev-includes-ppl">Incluye hasta <b>30 personas</b></div>
+        <span class="ev-add-pill">+ $11.000 por persona adicional</span>
+        <div class="ev-stats">
+          <span>⏱ <b>2 horas</b> de servicio</span>
+          <span><img src="assets/pancakesSticker.png" alt="" style="height:1.1em;vertical-align:middle"> <b>1 ronda</b> por persona</span>
+        </div>
+        <div class="ev-sec-label">Ideal para</div>
+        <div class="ev-tags">
+          <span class="ev-tag">Cumpleaños</span>
+          <span class="ev-tag">Reuniones</span>
+          <span class="ev-tag">Celebraciones pequeñas</span>
+        </div>
+        <div class="ev-sec-label">Incluye</div>
+        <ul class="ev-list">
+          <li><span class="ev-star">✦</span>Carrito Dulce Street decorado</li>
+          <li><span class="ev-star">✦</span>Mini pancakes recién hechos</li>
+          <li><span class="ev-star">✦</span>2 toppings + 2 salsas premium</li>
+          <li><span class="ev-star">✦</span>Personal de atención</li>
+          <li><span class="ev-star">✦</span>Servilletas con marca</li>
+        </ul>
+        <div class="ev-rounds-ex">1 ronda = <img src="assets/pancakesSticker.png" alt="" style="height:1.1em;vertical-align:middle"> 5 mini pancakes + 1 topping + 1 salsa por persona</div>
+        <div class="ev-opt">
+          <div class="ev-sec-label">Opcionales</div>
+          <div class="ev-opt-row"><span>Ronda extra</span><b>desde $100.000</b></div>
+          <div class="ev-opt-row"><span>Persona adicional</span><b>$11.000 c/u</b></div>
+        </div>
+        <a href="https://wa.me/573003477505?text=Hola%20Dulce%20Street%20%F0%9F%90%BB%20Me%20interesa%20el%20paquete%20Dulce%20Moments.%20%C2%BFMe%20pueden%20dar%20m%C3%A1s%20informaci%C3%B3n%3F" target="_blank" class="btn btn-outline" style="width:100%;justify-content:center">Cotizar este paquete</a>
+      </div>
+
+      <!-- DULCE EXPERIENCE (POPULAR) -->
+      <div class="evc pop fi fi-2">
+        <span class="ev-badge badge-p">⭐ Más popular</span>
+        <div class="ev-name">Dulce Experience</div>
+        <div class="ev-price-base">$850.000 <small>base</small></div>
+        <div class="ev-includes-ppl">Incluye hasta <b>50 personas</b></div>
+        <span class="ev-add-pill">+ $13.000 por persona adicional</span>
+        <div class="ev-stats">
+          <span>⏱ <b>3 horas</b> de servicio</span>
+          <span><img src="assets/pancakesSticker.png" alt="" style="height:1.1em;vertical-align:middle"><img src="assets/bolisSticker.png" alt="" style="height:1.1em;vertical-align:middle"> <b>2 rondas</b> por persona</span>
+        </div>
+        <div class="ev-sec-label">Ideal para</div>
+        <div class="ev-tags">
+          <span class="ev-tag">Fiestas</span>
+          <span class="ev-tag">Eventos empresariales</span>
+          <span class="ev-tag">Celebraciones premium</span>
+        </div>
+        <div class="ev-sec-label">Incluye</div>
+        <ul class="ev-list">
+          <li><span class="ev-star">✦</span>Carrito premium decorado</li>
+          <li><span class="ev-star">✦</span>Mini pancakes + bolis premium</li>
+          <li><span class="ev-star">✦</span>4 toppings · 3 salsas · 2 frutas</li>
+          <li><span class="ev-star">✦</span>Empaques con marca</li>
+          <li><span class="ev-star">✦</span>Atención personalizada</li>
+        </ul>
+        <div class="ev-rounds-ex"><b>Ronda 1:</b> <img src="assets/pancakesSticker.png" alt="" style="height:1.1em;vertical-align:middle"> 6 mini pancakes + topping + salsa<br><b>Ronda 2:</b> <img src="assets/bolisSticker.png" alt="" style="height:1.1em;vertical-align:middle"> 1 boli premium</div>
+        <div class="ev-opt">
+          <div class="ev-sec-label">Opcionales</div>
+          <div class="ev-opt-row"><span>Ronda extra</span><b>desde $150.000</b></div>
+          <div class="ev-opt-row"><span>Persona adicional</span><b>$13.000 c/u</b></div>
+        </div>
+        <a href="https://wa.me/573003477505?text=Hola%20Dulce%20Street%20%F0%9F%90%BB%20Me%20interesa%20el%20paquete%20Dulce%20Experience.%20%C2%BFMe%20pueden%20dar%20m%C3%A1s%20informaci%C3%B3n%3F" target="_blank" class="btn btn-gold" style="width:100%;justify-content:center">Cotizar este paquete</a>
+      </div>
+
+      <!-- DULCE SIGNATURE -->
+      <div class="evc fi fi-3">
+        <span class="ev-badge badge-w">Premium</span>
+        <div class="ev-name">Dulce Signature</div>
+        <div class="ev-price-base">$1.600.000 <small>base</small></div>
+        <div class="ev-includes-ppl">Incluye hasta <b>80 personas</b></div>
+        <span class="ev-add-pill">+ $15.000 por persona adicional</span>
+        <div class="ev-stats">
+          <span>⏱ <b>4 horas</b> de servicio</span>
+          <span><img src="assets/pancakesSticker.png" alt="" style="height:1.1em;vertical-align:middle"><img src="assets/bolisSticker.png" alt="" style="height:1.1em;vertical-align:middle"><img src="assets/obleaSticker.png" alt="" style="height:1.1em;vertical-align:middle"> <b>2 rondas</b> premium</span>
+        </div>
+        <div class="ev-sec-label">Ideal para</div>
+        <div class="ev-tags">
+          <span class="ev-tag">Bodas</span>
+          <span class="ev-tag">Eventos grandes</span>
+          <span class="ev-tag">Activaciones de marca</span>
+        </div>
+        <div class="ev-sec-label">Incluye</div>
+        <ul class="ev-list">
+          <li><span class="ev-star">✦</span>Estación personalizada + decoración premium</li>
+          <li><span class="ev-star">✦</span>Mini pancakes + bolis premium en vivo</li>
+          <li><span class="ev-star">✦</span>Estación de obleas signature (cupo limitado)</li>
+          <li><span class="ev-star">✦</span>Todas las salsas, toppings y frutas</li>
+          <li><span class="ev-star">✦</span>Empaques y servilletas personalizadas</li>
+          <li><span class="ev-star">✦</span>Coordinación previa del evento</li>
+        </ul>
+        <div class="ev-rounds-ex"><b>Ronda 1:</b> <img src="assets/pancakesSticker.png" alt="" style="height:1.1em;vertical-align:middle"> pancakes &nbsp;·&nbsp; <b>Ronda 2:</b> <img src="assets/bolisSticker.png" alt="" style="height:1.1em;vertical-align:middle"> boli premium<br><b>+ Estación</b> <img src="assets/obleaSticker.png" alt="" style="height:1.1em;vertical-align:middle"> obleas signature (1 por persona, por turnos)</div>
+        <div class="ev-opt">
+          <div class="ev-sec-label">Opcionales</div>
+          <div class="ev-opt-row"><span>Ronda premium adicional</span><b>desde $250.000</b></div>
+          <div class="ev-opt-row"><span>Hora extra</span><b>$120.000</b></div>
+        </div>
+        <a href="https://wa.me/573003477505?text=Hola%20Dulce%20Street%20%F0%9F%90%BB%20Me%20interesa%20el%20paquete%20Dulce%20Signature.%20%C2%BFMe%20pueden%20dar%20m%C3%A1s%20informaci%C3%B3n%3F" target="_blank" class="btn btn-outline" style="width:100%;justify-content:center">Cotizar este paquete</a>
+      </div>
+    </div>
+
+    <p class="ev-disclaimer fi">Los valores son <b>precios base</b>. Cada evento se cotiza según número de personas, rondas, duración y nivel de personalización — escríbenos y armamos la propuesta perfecta para tu celebración.<br>Cada invitado recibe <b>fichas equivalentes a sus rondas incluidas</b>, para que todos disfruten por igual. Rondas adicionales se pueden agregar al cotizar.<br><b>Mínimo 15 personas</b> por evento.</p>
+
+    <!-- TRUST STRIP -->
+    <div class="trust fi">
+      <div class="trust-item">
+        <div class="trust-icon-wrap">🕐</div>
+        <div class="trust-txt">Puntualidad garantizada</div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon-wrap">🛒</div>
+        <div class="trust-txt">Carrito propio, no alquilado</div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon-wrap">✦</div>
+        <div class="trust-txt">Ingredientes frescos el mismo día</div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon-wrap">📍</div>
+        <div class="trust-txt">Cobertura en Antioquia</div>
+      </div>
+    </div>
+
+    <div class="sh fi" style="text-align:center;max-width:560px;margin:8px auto 32px">
+      <p style="font-family:'Cormorant Garamond',serif;font-size:clamp(22px,3.5vw,30px);font-style:italic;color:var(--cream);line-height:1.35">No vendemos solo postres. Creamos experiencias, estaciones visuales y momentos que tus invitados van a recordar — y a publicar.</p>
+    </div>
+
+    <div class="ev-cta fi">
+      <a href="https://wa.me/573003477505?text=Hola%20Dulce%20Street%20%F0%9F%90%BB%20Quiero%20informaci%C3%B3n%20sobre%20los%20paquetes%20para%20eventos." target="_blank" class="btn btn-green btn-ev-wa">
+        Hablar con nosotros por WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     GALERÍA
+═══════════════════════════════════════════ -->
+<section id="galeria">
+  <div class="wrap">
+    <div class="sh fi" style="text-align:center;max-width:560px;margin:0 auto 56px">
+      <span class="label">Así se ve Dulce Street</span>
+      <h2 class="h2">Cada detalle, pensado.</h2>
+    </div>
+    <div class="gal-grid">
+      <div class="gal-item fi fi-1">
+        <img src="assets/miniDulcex5.jpeg" alt="Mini Dulce x5" class="gal-img">
+        <div class="gal-ov"><span>Mini Dulce x5</span></div>
+      </div>
+      <div class="gal-item fi fi-2">
+        <img src="assets/arequipePremium.jpeg" alt="Arequipe Premium" class="gal-img">
+        <div class="gal-ov"><span>Arequipe Premium · doble capa</span></div>
+      </div>
+      <div class="gal-item fi fi-3">
+        <img src="assets/dobleStreet.jpeg" alt="Doble Street" class="gal-img">
+        <div class="gal-ov"><span>Doble Street · nuestro signature</span></div>
+      </div>
+      <div class="gal-item fi fi-1">
+        <img src="assets/carrito.jpeg" alt="El carrito Dulce Street" class="gal-img">
+        <div class="gal-ov"><span>El carrito en tu evento</span></div>
+      </div>
+      <div class="gal-item fi fi-2">
+        <img src="assets/partyStreetx25.jpeg" alt="Party Street x25" class="gal-img">
+        <div class="gal-ov"><span>Party Street x25 · para compartir</span></div>
+      </div>
+      <div class="gal-item fi fi-3">
+        <img src="assets/miniVolcanox8.jpeg" alt="Mini Volcano x8" class="gal-img">
+        <div class="gal-ov"><span>Mini Volcano x8 · el más intenso</span></div>
+      </div>
+    </div>
+    <div class="gal-cta fi">
+      <p>Así se ve Dulce Street a diario. Más contenido fresco en Instagram.</p>
+      <a href="https://www.instagram.com/soydulcestreet?igsh=ZTNyc3doZGVqd2Q4" target="_blank" class="btn btn-ghost">@soydulcestreet · Ver Instagram</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     DULCITO
+═══════════════════════════════════════════ -->
+<section id="dulcito" style="background:var(--card)">
+  <div class="dulcito-sec">
+    <div class="dulcito-sec-grid">
+      <div class="dulcito-ph fi" style="padding:0">
+        <img src="assets/dulcito.jpeg" alt="Dulcito" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:14px">
+      </div>
+      <div class="dulcito-txt fi fi-2">
+        <span class="label">El alma de la marca</span>
+        <h2 class="h2">Conoce a Dulcito. <img src="assets/osoSticker.png" alt="" style="height:0.8em;vertical-align:middle;display:inline;margin-left:4px"></h2>
+        <p>Toda marca que se recuerda tiene un alma. La nuestra tiene forma de osito.</p>
+        <p><strong>Dulcito es el personaje de Dulce Street.</strong> Lo vas a encontrar en los empaques, en el carrito, y muy pronto — caminando por las calles de Antioquia regalando postres a desconocidos.</p>
+        <p>Sí. En serio.</p>
+        <p class="d-small">Síguelo en redes para saber cuándo aparece cerca de ti.</p>
+        <div class="dulcito-btns">
+          <a href="https://www.tiktok.com/@soydulcestreet?_r=1&_t=ZS-96j2QYMC1uj" target="_blank" class="btn btn-outline">Seguir en TikTok</a>
+          <a href="https://www.instagram.com/soydulcestreet?igsh=ZTNyc3doZGVqd2Q4" target="_blank" class="btn btn-outline">Seguir en Instagram</a>
+          <a href="mailto:dulcestreetco@gmail.com" class="btn btn-outline">dulcestreetco@gmail.com</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     CONTACTO
+═══════════════════════════════════════════ -->
+<section id="contacto">
+  <div class="cto-grid">
+    <div>
+      <div class="sh fi">
+        <span class="label">Hablemos</span>
+        <h2 class="h2">¿Tienes un evento en mente?</h2>
+        <p class="sub">Cuéntanos los detalles y te enviamos una cotización en menos de 24 horas.</p>
+      </div>
+      <form id="ctoForm" class="fi fi-1">
+        <div class="form-group">
+          <label>Nombre</label>
+          <input type="text" id="cNombre" placeholder="Tu nombre completo" required/>
+        </div>
+        <div class="form-group">
+          <label>Tipo de evento</label>
+          <select id="cTipo" required>
+            <option value="" disabled selected>Selecciona el tipo de evento</option>
+            <option>Boda</option>
+            <option>Baby Shower</option>
+            <option>Cumpleaños</option>
+            <option>Grado</option>
+            <option>Corporativo</option>
+            <option>Reunión familiar</option>
+            <option>Otro</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Número de personas</label>
+          <input type="number" id="cPersonas" placeholder="Ej: 80" min="1" required/>
+        </div>
+        <div class="form-group">
+          <label>Fecha del evento</label>
+          <input type="date" id="cFecha" required/>
+        </div>
+        <div class="form-group">
+          <label>Tu WhatsApp</label>
+          <input type="tel" id="cWA" placeholder="+57 300 347 7505" required/>
+        </div>
+        <div class="form-group">
+          <label>Cuéntanos más (opcional)</label>
+          <textarea id="cNota" placeholder="Detalles adicionales, temática del evento, expectativas..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-gold" style="width:100%;justify-content:center;padding:15px">Quiero mi cotización <img src="assets/osoSticker.png" alt="" style="height:1.1em;vertical-align:middle;display:inline;margin-left:2px"></button>
+        <p class="form-note">Al enviar, abriremos WhatsApp con tu información lista. Respondemos en menos de 24 horas.</p>
+      </form>
+    </div>
+
+    <div class="cto-info fi fi-2">
+      <div class="cto-info-title">O escríbenos directo</div>
+      <a href="https://wa.me/573003477505" target="_blank" class="cto-ch">
+        <div class="cto-ch-ico ico-wa">💬</div>
+        <div>
+          <span class="cto-ch-name">Chatear por WhatsApp</span>
+          <span class="cto-ch-handle">+57 300 347 7505</span>
+        </div>
+      </a>
+      <a href="https://www.instagram.com/soydulcestreet?igsh=ZTNyc3doZGVqd2Q4" target="_blank" class="cto-ch">
+        <div class="cto-ch-ico ico-ig">📷</div>
+        <div>
+          <span class="cto-ch-name">Instagram</span>
+          <span class="cto-ch-handle">@soydulcestreet</span>
+        </div>
+      </a>
+      <a href="https://www.tiktok.com/@soydulcestreet?_r=1&_t=ZS-96j2QYMC1uj" target="_blank" class="cto-ch">
+        <div class="cto-ch-ico ico-tt">🎵</div>
+        <div>
+          <span class="cto-ch-name">TikTok</span>
+          <span class="cto-ch-handle">@soydulcestreet</span>
+        </div>
+      </a>
+      <a href="mailto:dulcestreetco@gmail.com" class="cto-ch">
+        <div class="cto-ch-ico ico-wa">✉️</div>
+        <div>
+          <span class="cto-ch-name">Correo electrónico</span>
+          <span class="cto-ch-handle">dulcestreetco@gmail.com</span>
+        </div>
+      </a>
+      <div class="cto-hours">
+        <p>Lunes a domingo · 8am – 9pm<br>Respondemos todos los mensajes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     FOOTER
+═══════════════════════════════════════════ -->
+<footer>
+  <div class="ft-grid">
+    <div>
+      <a href="index.html" class="ft-logo">Dulce Street</a>
+      <p class="ft-tag">"El postre que no puedes dejar de mostrar."</p>
+      <p class="ft-sub">Obleas · Mini Pancakes · Antojitos</p>
+      <p class="ft-sub">Caldas, Antioquia · Colombia</p>
+    </div>
+    <div>
+      <div class="ft-col-t">Navegación</div>
+      <ul class="ft-links">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="#menu">Menú</a></li>
+        <li><a href="#eventos">Eventos</a></li>
+        <li><a href="#nosotros">Nosotros</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="ft-col-t">Síguenos</div>
+      <ul class="ft-links">
+        <li><a href="https://www.instagram.com/soydulcestreet?igsh=ZTNyc3doZGVqd2Q4" target="_blank">Instagram</a></li>
+        <li><a href="https://www.tiktok.com/@soydulcestreet?_r=1&_t=ZS-96j2QYMC1uj" target="_blank">TikTok</a></li>
+        <li><a href="https://wa.me/573003477505" target="_blank">WhatsApp</a></li>
+        <li><a href="mailto:dulcestreetco@gmail.com">dulcestreetco@gmail.com</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="ft-col-t">Horarios</div>
+      <div class="ft-hs">
+        <p>
+          Lunes a viernes: 3pm – 9pm<br>
+          Sábados: 12pm – 10pm<br>
+          Domingos: 12pm – 8pm
+        </p>
+        <p style="margin-top:12px;color:var(--dim);font-size:12px">Síguenos para saber dónde estamos cada día.</p>
+      </div>
+    </div>
+  </div>
+  <div class="ft-bot">© 2026 Dulce Street · Todos los derechos reservados · Hecho con 🖤 en Antioquia, Colombia</div>
+</footer>
+
+<!-- FLOATING WHATSAPP -->
+<div class="wa-float">
+  <a href="https://wa.me/573003477505?text=Hola%20Dulce%20Street%20%F0%9F%90%BB" target="_blank" class="wa-btn">💬</a>
+</div>
+
+<script>
+  const WHATSAPP = "573003477505";
+
+  // ─── Navbar scroll ───────────────────────────
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  }, { passive: true });
+
+  // ─── Mobile menu ─────────────────────────────
+  const burger = document.getElementById('burger');
+  const mobMenu = document.getElementById('mobMenu');
+  const waFloat = document.querySelector('.wa-float');
+  burger.addEventListener('click', () => {
+    burger.classList.toggle('open');
+    mobMenu.classList.toggle('open');
+    const isOpen = mobMenu.classList.contains('open');
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+    if (waFloat) waFloat.style.display = isOpen ? 'none' : '';
+  });
+  document.querySelectorAll('.mob-link, .mob-cta').forEach(el => {
+    el.addEventListener('click', () => {
+      burger.classList.remove('open');
+      mobMenu.classList.remove('open');
+      document.body.style.overflow = '';
+      if (waFloat) waFloat.style.display = '';
+    });
+  });
+
+  // ─── Menu card accordion (independiente) ─────
+  document.querySelectorAll('[data-card]').forEach(card => {
+    card.addEventListener('click', (e) => {
+      // Si el click viene de un mitem, no abrir/cerrar el accordion
+      if (!e.target.closest('.mitem')) {
+        card.classList.toggle('open');
+      }
+    });
+  });
+
+  // Navegar a pedir.html con la línea correcta al hacer click en un mitem
+  document.querySelectorAll('[data-linea]').forEach(card => {
+    const linea = card.dataset.linea;
+    card.querySelectorAll('.mitem').forEach(item => {
+      item.addEventListener('click', (e) => {
+        e.stopPropagation();
+        window.location.href = 'pedir.html?linea=' + linea;
+      });
+    });
+  });
+
+  // ─── Intersection Observer (fade-in) ─────────
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vis'); obs.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fi').forEach(el => obs.observe(el));
+
+  // ─── Hero video fondo full-bleed ─────────────
+  const heroVideo = document.querySelector('.hero-video-bg video');
+  if (heroVideo) {
+    const tryPlay = () => heroVideo.play().catch(() => {});
+
+    // Intento inmediato + cuando el video esté listo
+    tryPlay();
+    heroVideo.addEventListener('canplay', tryPlay, { once: true });
+
+    // Fallback móvil: primer toque desbloquea autoplay (iOS Low Power Mode)
+    const unlockOnTouch = () => { tryPlay(); };
+    document.addEventListener('touchstart', unlockOnTouch, { once: true, passive: true });
+    document.addEventListener('click',      unlockOnTouch, { once: true });
+
+    // Pausar cuando sale del viewport (ahorra batería)
+    const videoObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach(e => {
+          e.isIntersecting ? tryPlay() : heroVideo.pause();
+        });
+      },
+      { threshold: 0.1 }
+    );
+    videoObserver.observe(heroVideo);
+
+    // Respetar preferencia de movimiento reducido
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      heroVideo.pause();
+    }
+  }
+
+  // ─── Contact form → WhatsApp ──────────────────
+  document.getElementById('ctoForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    const nombre   = document.getElementById('cNombre').value.trim();
+    const tipo     = document.getElementById('cTipo').value;
+    const personas = document.getElementById('cPersonas').value;
+    const fecha    = document.getElementById('cFecha').value;
+    const wa       = document.getElementById('cWA').value.trim();
+    const nota     = document.getElementById('cNota').value.trim();
+
+    if (!nombre || !tipo || !personas || !fecha || !wa) {
+      alert('Por favor completa todos los campos obligatorios.');
+      return;
+    }
+
+    const fechaFmt = fecha ? new Date(fecha + 'T12:00:00').toLocaleDateString('es-CO', { day: 'numeric', month: 'long', year: 'numeric' }) : '—';
+
+    const msg = `Hola Dulce Street 🐻\n\nMe interesa cotizar un evento:\n- Nombre: ${nombre}\n- Tipo: ${tipo}\n- Personas: ${personas}\n- Fecha: ${fechaFmt}\n- Mi WhatsApp: ${wa}${nota ? `\n- Detalles: ${nota}` : ''}\n\n¿Me pueden enviar información sobre los paquetes?`;
+
+    window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`, '_blank');
+  });
+</script>
+</body>
+</html>

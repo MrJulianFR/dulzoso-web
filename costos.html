@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>Calculadora de Costos · Dulce Street (uso interno)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0A0908;--card:#131210;--card-border:#252219;
+    --gold:#D4A853;--copper:#C8916A;--cream:#F0E6D3;
+    --muted:#7A7060;--dim:#3A3528;--green:#6DBF8A;--red:#C46058;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--bg);color:var(--cream);font-family:'Inter',sans-serif;line-height:1.6;padding:28px 16px 80px}
+  .wrap{max-width:980px;margin:0 auto}
+  .head{text-align:center;margin-bottom:8px}
+  .logo{font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:600;color:var(--gold)}
+  .label{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin:6px 0}
+  .internal{font-size:12px;color:var(--red);border:1px solid rgba(196,96,88,.4);background:rgba(196,96,88,.08);border-radius:100px;padding:4px 14px;display:inline-block;margin-top:6px}
+  .nav{text-align:center;margin:14px 0 0}
+  .nav a{font-size:12.5px;color:var(--muted);text-decoration:none;margin:0 8px;border-bottom:1px solid transparent}
+  .nav a:hover{color:var(--gold);border-color:var(--gold)}
+  .grid{display:grid;grid-template-columns:1.4fr 1fr;gap:22px;margin-top:30px}
+  @media(max-width:820px){.grid{grid-template-columns:1fr}}
+  .panel{background:var(--card);border:1px solid var(--card-border);border-radius:16px;padding:24px}
+  .panel h3{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+  .panel .psub{font-size:12px;color:var(--muted);margin-bottom:18px}
+  .fld{margin-bottom:16px}
+  .fld label{display:block;font-size:12.5px;color:var(--muted);margin-bottom:6px}
+  .fld input,.fld select{width:100%;background:var(--bg);border:1px solid var(--card-border);border-radius:9px;color:var(--cream);font-size:15px;font-family:inherit;padding:11px 13px;transition:border-color .2s}
+  .fld input:focus,.fld select:focus{outline:none;border-color:var(--gold)}
+
+  /* tabla de ingredientes */
+  .ing-head,.ing-row{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr .9fr 28px;gap:8px;align-items:center}
+  .ing-head{font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px;padding:0 2px}
+  .ing-head span{line-height:1.25}
+  .ing-row{margin-bottom:8px}
+  .ing-row input{width:100%;background:var(--bg);border:1px solid var(--card-border);border-radius:8px;color:var(--cream);font-size:13.5px;font-family:inherit;padding:9px 8px}
+  .ing-row input:focus{outline:none;border-color:var(--gold)}
+  .ing-row input::placeholder{color:#4a4438}
+  .ing-cost{font-size:13px;color:var(--gold);font-weight:500;text-align:right;padding-right:4px}
+  .ing-del{background:none;border:none;color:var(--muted);font-size:18px;cursor:pointer;line-height:1;padding:4px;border-radius:6px;transition:color .2s,background .2s}
+  .ing-del:hover{color:var(--red);background:rgba(196,96,88,.1)}
+  @media(max-width:820px){
+    .ing-head{display:none}
+    .ing-row{grid-template-columns:1fr 1fr;gap:6px;padding:12px;border:1px solid var(--card-border);border-radius:10px;background:rgba(255,255,255,.015)}
+    .ing-row input{font-size:14px}
+    .ing-cost{grid-column:1/2;text-align:left;align-self:center}
+    .ing-del{grid-column:2/3;justify-self:end}
+  }
+  .add-btn{width:100%;background:transparent;color:var(--gold);border:1px dashed rgba(212,168,83,.4);border-radius:9px;font-family:inherit;font-size:13px;font-weight:500;padding:11px;cursor:pointer;margin-top:6px;transition:background .2s,border-color .2s}
+  .add-btn:hover{background:rgba(212,168,83,.06);border-color:var(--gold)}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .hint{font-size:11px;color:var(--muted);margin-top:4px;line-height:1.5}
+
+  /* resultados */
+  .res-line{display:flex;justify-content:space-between;align-items:baseline;padding:9px 0;border-bottom:1px solid rgba(58,53,40,.4);font-size:14px}
+  .res-line span:first-child{color:var(--muted)}
+  .res-line b{color:var(--cream);font-weight:500}
+  .cmp-box{margin-top:14px;background:rgba(212,168,83,.06);border:1px solid rgba(212,168,83,.2);border-radius:12px;padding:16px 18px;display:flex;justify-content:space-between;align-items:baseline}
+  .cmp-box span{font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+  .cmp-box b{font-size:26px;color:var(--gold);font-weight:600}
+  .price-opts{margin-top:20px;display:grid;gap:10px}
+  .popt{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--card-border);border-radius:10px;padding:12px 15px;cursor:pointer;transition:border-color .2s,background .2s}
+  .popt:hover{border-color:var(--gold)}
+  .popt.sel{border-color:var(--gold);background:rgba(212,168,83,.07)}
+  .popt-l .pt{font-size:13px;color:var(--cream);font-weight:500}
+  .popt-l .pd{font-size:11px;color:var(--muted)}
+  .popt-r{font-size:20px;font-weight:600;color:var(--gold)}
+  .custom-row{margin-top:18px}
+  .verdict{margin-top:18px;border-radius:12px;padding:14px 16px;text-align:center;font-size:13px}
+  .verdict.good{background:rgba(109,191,138,.08);border:1px solid rgba(109,191,138,.3);color:var(--green)}
+  .verdict.warn{background:rgba(212,168,83,.08);border:1px solid rgba(212,168,83,.3);color:var(--gold)}
+  .verdict.bad{background:rgba(196,96,88,.1);border:1px solid rgba(196,96,88,.4);color:var(--red)}
+  .verdict b{display:block;font-size:15px;margin-bottom:2px}
+
+  .save-btn{width:100%;background:var(--gold);color:var(--bg);font-weight:600;font-size:14px;border:none;font-family:inherit;padding:13px;border-radius:9px;cursor:pointer;margin-top:20px;transition:opacity .2s}
+  .save-btn:hover{opacity:.9}
+
+  /* recetas guardadas */
+  .saved{margin-top:24px}
+  .saved h3{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+  .saved-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+  .scard{background:var(--card);border:1px solid var(--card-border);border-radius:12px;padding:14px 16px;position:relative}
+  .scard .sname{font-size:14px;font-weight:600;color:var(--cream);margin-bottom:6px;padding-right:20px}
+  .scard .srow{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);padding:2px 0}
+  .scard .srow b{color:var(--gold);font-weight:500}
+  .scard .sload{margin-top:10px;width:100%;background:transparent;border:1px solid var(--card-border);color:var(--cream);font-family:inherit;font-size:12px;padding:7px;border-radius:7px;cursor:pointer;transition:border-color .2s,color .2s}
+  .scard .sload:hover{border-color:var(--gold);color:var(--gold)}
+  .scard .sdel{position:absolute;top:10px;right:10px;background:none;border:none;color:var(--muted);cursor:pointer;font-size:15px;line-height:1}
+  .scard .sdel:hover{color:var(--red)}
+  .empty{font-size:13px;color:var(--muted);text-align:center;padding:20px}
+  .foot{text-align:center;font-size:11px;color:var(--muted);margin-top:40px;line-height:1.7}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <div class="logo">Dulce Street</div>
+    <div class="label">Calculadora de costos y precios</div>
+    <div class="internal">⚠ Uso interno — guarda tus recetas en este navegador</div>
+    <div class="nav"><a href="index.html">← Sitio</a><a href="cotizador.html">Cotizador de eventos</a></div>
+  </div>
+
+  <div class="grid">
+    <!-- ENTRADA: RECETA -->
+    <div class="panel">
+      <h3>Receta del producto</h3>
+      <div class="psub">Pon cuánto te costó cada cosa, cuánto trae y cuánto usas. Mantén la misma unidad (g, ml o unidades) entre "trae" y "usas".</div>
+
+      <div class="fld">
+        <label>Nombre del producto</label>
+        <input type="text" id="pname" placeholder="Ej: Mini Dulce x5">
+      </div>
+
+      <div class="ing-head">
+        <span>Ingrediente</span>
+        <span>Costo compra</span>
+        <span>Cantidad trae</span>
+        <span>Usas</span>
+        <span style="text-align:right">Costo</span>
+        <span></span>
+      </div>
+      <div id="ingList"></div>
+      <button class="add-btn" id="addRow">+ Agregar ingrediente</button>
+
+      <div class="row2" style="margin-top:18px">
+        <div class="fld" style="margin-bottom:0">
+          <label>Empaque / palo / vaso ($)</label>
+          <input type="number" id="pack" min="0" step="50" value="0">
+        </div>
+        <div class="fld" style="margin-bottom:0">
+          <label>Merma / desperdicio (%)</label>
+          <input type="number" id="merma" min="0" max="50" step="1" value="8">
+          <div class="hint">Lo que se daña o se prueba. 5–10% es realista.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RESULTADO: PRECIO -->
+    <div class="panel">
+      <h3>Costo y precio sugerido</h3>
+      <div class="psub">El precio sale del costo real ÷ food cost objetivo.</div>
+
+      <div class="res-line"><span>Materia prima</span><b id="rIng">$0</b></div>
+      <div class="res-line"><span>Empaque</span><b id="rPack">$0</b></div>
+      <div class="res-line"><span id="rMermaLbl">Merma</span><b id="rMerma">$0</b></div>
+      <div class="cmp-box"><span>Costo real por unidad</span><b id="rCMP">$0</b></div>
+
+      <div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.12em;margin:22px 0 4px">Precio según food cost objetivo</div>
+      <div class="price-opts" id="priceOpts">
+        <div class="popt" data-fc="25"><div class="popt-l"><div class="pt">Premium · 25%</div><div class="pd">Margen alto (costo × 4)</div></div><div class="popt-r" data-price>$0</div></div>
+        <div class="popt sel" data-fc="30"><div class="popt-l"><div class="pt">Estándar · 30% 🎯</div><div class="pd">Saludable (costo × 3.3)</div></div><div class="popt-r" data-price>$0</div></div>
+        <div class="popt" data-fc="35"><div class="popt-l"><div class="pt">Mínimo · 35%</div><div class="pd">Límite (costo × 2.9)</div></div><div class="popt-r" data-price>$0</div></div>
+      </div>
+
+      <div class="custom-row row2">
+        <div class="fld" style="margin-bottom:0">
+          <label>Tu precio de venta ($)</label>
+          <input type="number" id="myPrice" min="0" step="500" value="0">
+        </div>
+        <div class="fld" style="margin-bottom:0">
+          <label>Te queda (utilidad/u)</label>
+          <input type="text" id="myProfit" readonly style="color:var(--gold);font-weight:600">
+        </div>
+      </div>
+
+      <div class="verdict warn" id="verdict"><b>—</b><span id="verdictTxt">Agrega ingredientes para empezar.</span></div>
+
+      <button class="save-btn" id="saveBtn">Guardar este producto</button>
+    </div>
+  </div>
+
+  <!-- GUARDADOS -->
+  <div class="saved">
+    <h3>Mis productos guardados</h3>
+    <div class="saved-grid" id="savedGrid"></div>
+  </div>
+
+  <p class="foot">
+    Los datos se guardan solo en este navegador (no se suben a internet).<br>
+    El food cost % cubre solo ingredientes — el resto del precio paga mano de obra, gas, transporte y tu utilidad.
+  </p>
+</div>
+
+<script>
+  const $ = id => document.getElementById(id);
+  const fmt = n => '$' + Math.round(n||0).toLocaleString('es-CO');
+  const round500 = n => Math.round(n/500)*500;
+  let selFC = 30;
+
+  // ── FILA DE INGREDIENTE ──
+  function addRow(d={}){
+    const row = document.createElement('div');
+    row.className = 'ing-row';
+    row.innerHTML =
+      `<input class="i-name" type="text" placeholder="Ej: Harina" value="${d.name||''}">`+
+      `<input class="i-buy"  type="number" placeholder="$ paquete" min="0" step="50" value="${d.buy??''}">`+
+      `<input class="i-qty"  type="number" placeholder="trae" min="0" step="1" value="${d.qty??''}">`+
+      `<input class="i-use"  type="number" placeholder="usas" min="0" step="1" value="${d.use??''}">`+
+      `<div class="ing-cost">$0</div>`+
+      `<button class="ing-del" title="Quitar">×</button>`;
+    row.querySelectorAll('input').forEach(i => i.addEventListener('input', calc));
+    row.querySelector('.ing-del').addEventListener('click', () => { row.remove(); calc(); });
+    $('ingList').appendChild(row);
+  }
+
+  // ── CÁLCULO ──
+  function calc(){
+    let ing = 0;
+    $('ingList').querySelectorAll('.ing-row').forEach(r => {
+      const buy = +r.querySelector('.i-buy').value || 0;
+      const qty = +r.querySelector('.i-qty').value || 0;
+      const use = +r.querySelector('.i-use').value || 0;
+      const c = qty > 0 ? buy / qty * use : 0;
+      r.querySelector('.ing-cost').textContent = fmt(c);
+      ing += c;
+    });
+    const pack = +$('pack').value || 0;
+    const mermaPct = +$('merma').value || 0;
+    const merma = (ing + pack) * mermaPct / 100;
+    const cmp = ing + pack + merma;
+
+    $('rIng').textContent = fmt(ing);
+    $('rPack').textContent = fmt(pack);
+    $('rMermaLbl').textContent = `Merma (${mermaPct}%)`;
+    $('rMerma').textContent = fmt(merma);
+    $('rCMP').textContent = fmt(cmp);
+
+    // precios por food cost objetivo
+    $('priceOpts').querySelectorAll('.popt').forEach(o => {
+      const fc = +o.dataset.fc;
+      o.querySelector('[data-price]').textContent = fmt(round500(cmp / (fc/100)));
+    });
+
+    // si el precio del usuario está vacío o seguía al sugerido, sincronizar con la opción seleccionada
+    const suggested = round500(cmp / (selFC/100));
+    if (!$('myPrice').dataset.touched) $('myPrice').value = suggested;
+
+    evalPrice(cmp);
+  }
+
+  function evalPrice(cmp){
+    const price = +$('myPrice').value || 0;
+    const profit = price - cmp;
+    const fc = price > 0 ? (cmp / price) * 100 : 0;
+    $('myProfit').value = fmt(profit);
+
+    const v = $('verdict');
+    if (price <= 0 || cmp <= 0){
+      v.className = 'verdict warn';
+      v.querySelector('b').textContent = '—';
+      $('verdictTxt').textContent = 'Agrega ingredientes y un precio para ver el veredicto.';
+      return;
+    }
+    if (fc <= 30){
+      v.className = 'verdict good';
+      v.querySelector('b').textContent = `Food cost ${fc.toFixed(0)}% · Excelente margen`;
+      $('verdictTxt').textContent = `Por cada unidad te quedan ${fmt(profit)} para mano de obra, gastos y utilidad.`;
+    } else if (fc <= 35){
+      v.className = 'verdict warn';
+      v.querySelector('b').textContent = `Food cost ${fc.toFixed(0)}% · Aceptable`;
+      $('verdictTxt').textContent = `Te quedan ${fmt(profit)}/u. Está en el límite sano; sube un poco si puedes.`;
+    } else {
+      v.className = 'verdict bad';
+      v.querySelector('b').textContent = `Food cost ${fc.toFixed(0)}% · Muy apretado`;
+      $('verdictTxt').textContent = `Solo te quedan ${fmt(profit)}/u. Sube el precio o baja el costo: no alcanza para lo demás.`;
+    }
+  }
+
+  // ── SELECCIÓN DE OPCIÓN DE PRECIO ──
+  $('priceOpts').addEventListener('click', e => {
+    const o = e.target.closest('.popt'); if (!o) return;
+    selFC = +o.dataset.fc;
+    $('priceOpts').querySelectorAll('.popt').forEach(x => x.classList.toggle('sel', x===o));
+    $('myPrice').dataset.touched = '';
+    delete $('myPrice').dataset.touched;
+    $('myPrice').value = o.querySelector('[data-price]').textContent.replace(/[$.]/g,'');
+    calc();
+  });
+
+  $('myPrice').addEventListener('input', () => { $('myPrice').dataset.touched = '1'; calc(); });
+
+  // ── GUARDADO (localStorage) ──
+  const KEY = 'dulcestreet_costos';
+  const getSaved = () => JSON.parse(localStorage.getItem(KEY) || '[]');
+  const setSaved = a => localStorage.setItem(KEY, JSON.stringify(a));
+
+  function currentData(){
+    const ings = [...$('ingList').querySelectorAll('.ing-row')].map(r => ({
+      name: r.querySelector('.i-name').value,
+      buy:  +r.querySelector('.i-buy').value || 0,
+      qty:  +r.querySelector('.i-qty').value || 0,
+      use:  +r.querySelector('.i-use').value || 0
+    })).filter(i => i.name || i.buy);
+    return {
+      name: $('pname').value || 'Sin nombre',
+      ings, pack: +$('pack').value||0, merma:+$('merma').value||0,
+      price:+$('myPrice').value||0, cmp: parseCMP()
+    };
+  }
+  function parseCMP(){ return +$('rCMP').textContent.replace(/[$.]/g,'') || 0; }
+
+  $('saveBtn').addEventListener('click', () => {
+    const d = currentData();
+    if (!d.ings.length){ alert('Agrega al menos un ingrediente.'); return; }
+    const arr = getSaved();
+    const i = arr.findIndex(x => x.name.toLowerCase() === d.name.toLowerCase());
+    if (i >= 0) arr[i] = d; else arr.push(d);
+    setSaved(arr); renderSaved();
+    $('saveBtn').textContent = '✓ Guardado';
+    setTimeout(()=> $('saveBtn').textContent = 'Guardar este producto', 1500);
+  });
+
+  function loadProduct(idx){
+    const d = getSaved()[idx]; if (!d) return;
+    $('pname').value = d.name;
+    $('pack').value = d.pack; $('merma').value = d.merma;
+    $('ingList').innerHTML = '';
+    (d.ings.length ? d.ings : [{}]).forEach(addRow);
+    $('myPrice').dataset.touched = '1';
+    $('myPrice').value = d.price || 0;
+    calc();
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+
+  function deleteProduct(idx){
+    const arr = getSaved(); arr.splice(idx,1); setSaved(arr); renderSaved();
+  }
+
+  function renderSaved(){
+    const arr = getSaved();
+    const g = $('savedGrid');
+    if (!arr.length){ g.innerHTML = '<div class="empty">Aún no has guardado productos. Calcula uno y dale "Guardar".</div>'; return; }
+    g.innerHTML = arr.map((d,i) => {
+      const fc = d.price>0 ? (d.cmp/d.price*100).toFixed(0) : '—';
+      const prof = (d.price||0) - (d.cmp||0);
+      return `<div class="scard">
+        <button class="sdel" data-del="${i}" title="Eliminar">×</button>
+        <div class="sname">${d.name}</div>
+        <div class="srow"><span>Costo real</span><b>${fmt(d.cmp)}</b></div>
+        <div class="srow"><span>Precio venta</span><b>${fmt(d.price)}</b></div>
+        <div class="srow"><span>Food cost</span><b>${fc}%</b></div>
+        <div class="srow"><span>Utilidad/u</span><b>${fmt(prof)}</b></div>
+        <button class="sload" data-load="${i}">Cargar y editar</button>
+      </div>`;
+    }).join('');
+    g.querySelectorAll('[data-load]').forEach(b => b.addEventListener('click', () => loadProduct(+b.dataset.load)));
+    g.querySelectorAll('[data-del]').forEach(b => b.addEventListener('click', () => deleteProduct(+b.dataset.del)));
+  }
+
+  // init
+  ['pack','merma'].forEach(id => $(id).addEventListener('input', calc));
+  addRow(); addRow(); addRow();
+  renderSaved();
+  calc();
+</script>
+</body>
+</html>
