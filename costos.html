@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex,nofollow">
 <title>Calculadora de Costos · Dulzoso (uso interno)</title>
@@ -192,6 +193,8 @@
   const $ = id => document.getElementById(id);
   const fmt = n => '$' + Math.round(n||0).toLocaleString('es-CO');
   const round500 = n => Math.round(n/500)*500;
+  // Escapa texto antes de insertarlo como HTML (nombres guardados por el usuario).
+  const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   let selFC = 30;
 
   // ── FILA DE INGREDIENTE ──
@@ -199,10 +202,10 @@
     const row = document.createElement('div');
     row.className = 'ing-row';
     row.innerHTML =
-      `<input class="i-name" type="text" placeholder="Ej: Harina" value="${d.name||''}">`+
-      `<input class="i-buy"  type="number" placeholder="$ paquete" min="0" step="50" value="${d.buy??''}">`+
-      `<input class="i-qty"  type="number" placeholder="trae" min="0" step="1" value="${d.qty??''}">`+
-      `<input class="i-use"  type="number" placeholder="usas" min="0" step="1" value="${d.use??''}">`+
+      `<input class="i-name" type="text" placeholder="Ej: Harina" value="${esc(d.name||'')}">`+
+      `<input class="i-buy"  type="number" placeholder="$ paquete" min="0" step="50" value="${esc(d.buy??'')}">`+
+      `<input class="i-qty"  type="number" placeholder="trae" min="0" step="1" value="${esc(d.qty??'')}">`+
+      `<input class="i-use"  type="number" placeholder="usas" min="0" step="1" value="${esc(d.use??'')}">`+
       `<div class="ing-cost">$0</div>`+
       `<button class="ing-del" title="Quitar">×</button>`;
     row.querySelectorAll('input').forEach(i => i.addEventListener('input', calc));
@@ -347,7 +350,7 @@
       const prof = (d.price||0) - (d.cmp||0);
       return `<div class="scard">
         <button class="sdel" data-del="${i}" title="Eliminar">×</button>
-        <div class="sname">${d.name}</div>
+        <div class="sname">${esc(d.name)}</div>
         <div class="srow"><span>Costo real</span><b>${fmt(d.cmp)}</b></div>
         <div class="srow"><span>Precio venta</span><b>${fmt(d.price)}</b></div>
         <div class="srow"><span>Food cost</span><b>${fc}%</b></div>
