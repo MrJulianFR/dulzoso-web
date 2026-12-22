@@ -2,7 +2,7 @@
 <html lang="es-CO">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <title>Pedir a domicilio en Caldas, Antioquia | Dulzoso</title>
   <meta name="description" content="Arma tu oblea o tus mini pancakes, elige toppings y salsas y pide a domicilio en Caldas, Antioquia, por WhatsApp.">
@@ -44,7 +44,7 @@
     </nav>
   </div>
 </header>
-<main id="contenido" class="order light">
+<main id="contenido" class="order light" data-step="1">
   <div class="wrap">
     <div class="order-head">
       <span class="eyebrow">Pide a domicilio</span>
@@ -74,6 +74,7 @@
         <aside class="panel summary" aria-label="Tu selección">
           <h3>Tu selección</h3>
           <p class="sum-product" id="sumProduct"></p>
+          <button type="button" class="sum-toggle" id="sumToggle" aria-expanded="false" aria-controls="sumLines">Ver selección</button>
           <ul id="sumLines"></ul>
           <p class="sum-label">Total por unidad</p>
           <p class="sum-price" id="sumPrice"></p>

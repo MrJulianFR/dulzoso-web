@@ -53,6 +53,8 @@
   }
 
   let current = null;   // selección en curso
+  const drafts = {};    // selecciones sin agregar, por producto
+  const phone = matchMedia('(max-width:900px)');
   let cart = loadCart();
 
   // El carrito sobrevive a la navegación dentro de la pestaña. No incluye datos personales.
@@ -102,6 +104,7 @@
   let step = 1;
   function showStep(n, focus = true) {
     step = n;
+    $('contenido').dataset.step = n;
     for (let i = 1; i <= 3; i++) {
       $('step' + i).classList.toggle('active', i === n);
       const pb = $('pb' + i);
@@ -112,14 +115,16 @@
     if (n === 3) renderCheckout();
     renderCartBar();
     if (focus) {
-      window.scrollTo({ top: 0 });
+      // En celular se salta el encabezado para que las opciones empiecen arriba.
+      if (n === 2 && phone.matches) $('step2').scrollIntoView({ behavior: 'instant' });
+      else window.scrollTo({ top: 0 });
       $('t' + n).focus({ preventScroll: true });
     }
   }
 
   function renderCartBar() {
     const n = cartCount();
-    $('cartBar').hidden = n === 0 || step === 3;
+    $('cartBar').hidden = n === 0 || step !== 1;
     $('cartText').textContent = `${n} ${n === 1 ? 'producto' : 'productos'} · ${fmt(cartTotal())}`;
   }
 
@@ -180,10 +185,11 @@
   const max = key => Math.min((product(current.id)[key] || 0) + (current.extras[CHOICES[key].extra] || 0), CHOICES[key].items.length);
 
   function startCustom(p) {
-    current = { id: p.id, qty: 1, toppings: [], salsas: [], frutas: [], extras: {} };
+    current = drafts[p.id] ||= { id: p.id, qty: 1, toppings: [], salsas: [], frutas: [], extras: {} };
     $('t2').textContent = `Personaliza: ${p.name}`;
-    $('qtyVal').textContent = '1';
+    $('qtyVal').textContent = current.qty;
     $('sumError').hidden = true;
+    expandSummary(false);
     const main = $('custMain');
     main.replaceChildren();
     const refresh = {};
@@ -226,11 +232,18 @@
     showStep(2);
   }
 
+  function expandSummary(open) {
+    $('sumToggle').setAttribute('aria-expanded', String(open));
+    $('sumToggle').textContent = open ? 'Ocultar selección' : 'Ver selección';
+  }
+  $('sumToggle').addEventListener('click', () => expandSummary($('sumToggle').getAttribute('aria-expanded') !== 'true'));
+
   function renderSummary() {
     const p = product(current.id);
     const unit = unitPrice(current);
     $('sumProduct').textContent = p.name;
-    $('sumLines').replaceChildren(...details(current).map(t => el('li', { text: t })));
+    const lines = details(current);
+    $('sumLines').replaceChildren(...(lines.length ? lines : ['Aún no has elegido ingredientes.']).map(t => el('li', { text: t })));
     $('sumPrice').textContent = fmt(unit);
     $('addToOrder').textContent = current.qty > 1
       ? `Agregar ${current.qty} · ${fmt(unit * current.qty)}`
@@ -256,6 +269,7 @@
       return;
     }
     addToCart(current);
+    delete drafts[current.id];
     showStep(1);
   });
 
