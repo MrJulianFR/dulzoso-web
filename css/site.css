@@ -1,0 +1,119 @@
+/* Dulzoso — sistema de diseño compartido */
+@font-face{font-family:'Fraunces';src:url(../assets/fonts/fraunces-latin-wght-normal.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'Fraunces';src:url(../assets/fonts/fraunces-latin-wght-italic.woff2) format('woff2');font-weight:100 900;font-style:italic;font-display:swap}
+@font-face{font-family:'Figtree';src:url(../assets/fonts/figtree-latin-wght-normal.woff2) format('woff2');font-weight:300 900;font-display:swap}
+
+:root{
+  /* Marca: cacao (fondo del logo), dorado miel (logo), crema, caramelo */
+  --cacao-900:#0F0B08; --cacao-800:#181210; --cacao-700:#241B16; --cacao-600:#3B2D24;
+  --miel:#D4A853; --miel-claro:#E6C07A; --caramelo:#C8874A; --caramelo-hondo:#8A5523;
+  --crema:#F7EFE1; --crema-200:#EFE3CF; --crema-300:#DECBAE;
+  --error:#F0968A;
+
+  /* Tema oscuro (por defecto) */
+  --bg:var(--cacao-900); --surface:var(--cacao-800); --line:var(--cacao-600);
+  --text:var(--crema); --text-soft:#C3B4A0; --accent:var(--miel); --field-line:#7D6857;
+
+  --serif:'Fraunces',Georgia,'Times New Roman',serif;
+  --sans:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --radius:18px; --radius-s:12px; --ease:cubic-bezier(.2,.7,.2,1);
+  --gutter:clamp(20px,5vw,48px);
+}
+.light{--bg:var(--crema);--surface:#FFFAF1;--line:var(--crema-300);--text:#2A1C13;--text-soft:#5F4B3C;--accent:var(--caramelo-hondo);--field-line:#96805F}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:92px;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font:400 1rem/1.65 var(--sans)}
+h1,h2,h3{font-family:var(--serif);font-weight:420;line-height:1.1;letter-spacing:-.01em;text-wrap:balance}
+p{text-wrap:pretty}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+ul{list-style:none}
+button,input,select,textarea{font:inherit;color:inherit}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+::selection{background:var(--miel);color:var(--cacao-900)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:16px;top:-80px;z-index:999;background:var(--miel);color:var(--cacao-900);padding:12px 18px;border-radius:var(--radius-s);font-weight:600}
+.skip:focus{top:12px}
+
+.wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 var(--gutter)}
+.section{padding:clamp(64px,9vw,120px) 0;background:var(--bg);color:var(--text)}
+.eyebrow{display:block;font-size:.75rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:16px}
+.title{font-size:clamp(2.1rem,5vw,3.5rem);margin-bottom:18px}
+.lead{font-size:1.075rem;color:var(--text-soft);max-width:36em}
+.head{margin-bottom:clamp(36px,5vw,56px)}
+.head.center{text-align:center}.head.center .lead{margin-inline:auto}
+
+/* Botones */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 26px;border-radius:999px;border:1px solid transparent;font-size:.95rem;font-weight:600;line-height:1.2;text-align:center;text-decoration:none;cursor:pointer;background:none;transition:background-color .25s,color .25s,border-color .25s,transform .25s var(--ease)}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0)}
+.btn-primary{background:var(--miel);color:var(--cacao-900)}
+.btn-primary:hover{background:var(--miel-claro)}
+.btn-line{border-color:var(--accent);color:var(--text)}
+.btn-line:hover{background:color-mix(in srgb,var(--accent) 14%,transparent)}
+.btn-block{width:100%}
+.icon{width:1.25em;height:1.25em;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+/* Encabezado */
+.site-header{position:fixed;inset:0 0 auto;z-index:100;background:rgba(15,11,8,.94);border-bottom:1px solid var(--cacao-600);color:var(--crema);transition:background-color .3s,border-color .3s}
+.home .site-header:not(.scrolled):not(.menu-open){background:transparent;border-color:transparent}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:20px;height:76px;max-width:1180px;margin:0 auto;padding:0 var(--gutter)}
+.brand{display:inline-flex;align-items:center;gap:10px;font-family:var(--serif);font-size:1.6rem;color:var(--miel);text-decoration:none}
+.brand img{width:46px;height:46px}
+.nav{display:flex;align-items:center;gap:30px}
+.nav a:not(.btn){text-decoration:none;font-size:.95rem;font-weight:500;padding:8px 0;background:linear-gradient(var(--miel),var(--miel)) no-repeat left bottom/0 1px;transition:background-size .3s var(--ease),color .2s}
+.nav a:not(.btn):hover{color:var(--miel);background-size:100% 1px}
+.nav .btn{min-height:42px;padding:9px 20px}
+.burger{display:none;width:44px;height:44px;border:0;background:none;cursor:pointer;color:var(--crema);align-items:center;justify-content:center}
+.burger .icon{width:28px;height:28px}
+@media(max-width:860px){
+  .burger{display:flex}
+  .js .nav{position:absolute;top:76px;left:0;right:0;height:calc(100dvh - 76px);flex-direction:column;align-items:stretch;gap:0;padding:12px var(--gutter) 40px;background:var(--cacao-900);overflow-y:auto;visibility:hidden;opacity:0;transform:translateY(-8px);transition:opacity .25s,transform .25s,visibility .25s}
+  .js .menu-open .nav{visibility:visible;opacity:1;transform:none}
+  .js .nav a:not(.btn){font-family:var(--serif);font-size:1.8rem;padding:16px 0;border-bottom:1px solid var(--cacao-600)}
+  .js .nav .btn{margin-top:28px;min-height:52px}
+  html:not(.js) .burger{display:none}
+  html:not(.js) .nav .btn{display:none}
+  html:not(.js) .nav{gap:14px;font-size:.8rem}
+}
+
+/* Pie */
+.site-footer{background:#090605;color:var(--crema);border-top:1px solid var(--cacao-600);padding:72px 0 120px;font-size:.93rem}
+.ft-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.2fr;gap:40px}
+.site-footer p,.site-footer a:not(.wa-float){color:#B5A593}
+.site-footer a:not(.wa-float){text-decoration:none;display:inline-block;padding:4px 0}
+.site-footer a:not(.wa-float):hover{color:var(--crema)}
+.site-footer .brand{color:var(--miel);margin-bottom:12px}
+.site-footer .slogan{font-family:var(--serif);font-style:italic;font-size:1.2rem;color:var(--crema);margin-bottom:8px}
+.ft-title{font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--miel);margin-bottom:14px}
+.ft-bottom{margin-top:48px;padding-top:24px;border-top:1px solid var(--cacao-600)}
+@media(max-width:860px){.ft-grid{grid-template-columns:1fr 1fr}.ft-grid>div:first-child{grid-column:1/-1}}
+@media(max-width:480px){.ft-grid{grid-template-columns:1fr}}
+
+/* Botón flotante de WhatsApp */
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:90;width:56px;height:56px;border-radius:50%;background:#1F8F55;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(0,0,0,.35);transition:transform .25s var(--ease)}
+.wa-float:hover{transform:scale(1.07)}
+.wa-float .icon{width:28px;height:28px}
+
+/* Formularios */
+.field{margin-bottom:18px}
+.field label{display:block;font-size:.88rem;font-weight:600;margin-bottom:7px}
+.field input,.field select,.field textarea{width:100%;min-height:50px;padding:12px 16px;background:var(--surface);border:1px solid var(--field-line);border-radius:var(--radius-s);font-size:1rem}
+.field textarea{min-height:100px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--accent)}
+.field [aria-invalid=true]{border-color:var(--error)}
+.form-error{color:var(--error);font-weight:600;font-size:.92rem;margin-bottom:12px}
+.light .form-error{color:#A52E22}
+.note{font-size:.85rem;color:var(--text-soft);margin-top:12px}
+
+/* Aparición al desplazarse (solo con JS y sin reducción de movimiento) */
+@media(prefers-reduced-motion:no-preference){
+  .js .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+  .js .reveal.in{opacity:1;transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
+}
